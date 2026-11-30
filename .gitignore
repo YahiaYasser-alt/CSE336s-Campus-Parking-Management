@@ -1,0 +1,21 @@
+# Compiled Java & build outputs
+out/
+build/
+dist/
+*.class
+*.jar
+*.war
+*.ear
+
+# NetBeans private user settings
+nbproject/private/
+
+# OS & IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.iml
+
+# Course handout PDF (kept locally, excluded from repo)
+CSE336s_Fall_2026_Course_Project_Specification.docx.pdf
