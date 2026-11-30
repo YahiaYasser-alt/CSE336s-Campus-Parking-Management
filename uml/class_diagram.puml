@@ -1,0 +1,348 @@
+@startuml
+title CSE336s Scenario C: Campus Parking Management — Architecture & Design Patterns
+
+skinparam packageStyle rectangle
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+
+package "campusparking (Entry Point)" {
+    class Main {
+        + {static} main(args : String[]) : void
+        - {static} runScenarioDemo(...) : void
+    }
+}
+
+package "campusparking.view <<MVC View>>" {
+    class ParkingConsoleView {
+        + showBanner(campusName : String) : void
+        + showSection(title : String) : void
+        + showInfo(message : String) : void
+        + showPolicyChanged(policyName : String) : void
+        + showReservationSuccess(action : String, reservation : Reservation) : void
+        + showError(errorMessage : String) : void
+        + showSpaces(header : String, spaces : List<ParkingSpace>) : void
+        + showDrivers(drivers : List<Driver>) : void
+        + showReservations(reservations : List<Reservation>) : void
+        + showAuditLog(entries : List<String>) : void
+        + showCommandHistory(history : List<String>) : void
+        + showMenu(currentPolicyName : String) : void
+        + showPolicyMenu() : void
+        + showPrompt(prompt : String) : void
+        + showExit() : void
+    }
+}
+
+package "campusparking.controller <<MVC Controller>>" {
+    class ParkingController {
+        - facade : CampusParkingFacade
+        - commandInvoker : CommandInvoker
+        - view : ParkingConsoleView
+        - auditObserver : OccupancyAuditLogObserver
+        + registerDriver(driver : Driver) : void
+        + addParkingSpace(space : ParkingSpace) : void
+        + switchPolicy(strategy : ParkingPolicyStrategy) : void
+        + reserveSpace(driverId : String, spaceId : String, startHour : int, endHour : int) : Reservation
+        + cancelReservation(reservationId : String) : Reservation
+        + completeReservation(reservationId : String) : Reservation
+        + showAvailableSpaces() : void
+        + showAuditLog() : void
+        + showCommandHistory() : void
+        + runInteractiveMenu(scanner : Scanner) : void
+    }
+}
+
+package "campusparking.command <<Command Pattern>>" {
+    interface ParkingCommand <<interface>> {
+        + execute() : void
+        + getDescription() : String
+    }
+
+    class CommandInvoker {
+        - commandHistory : List<String>
+        + executeCommand(command : ParkingCommand) : void
+        + getCommandHistory() : List<String>
+    }
+
+    class ReserveSpaceCommand {
+        - facade : CampusParkingFacade
+        - driverId : String
+        - spaceId : String
+        - startHour : int
+        - endHour : int
+        - createdReservation : Reservation
+        + execute() : void
+        + getDescription() : String
+        + getCreatedReservation() : Reservation
+    }
+
+    class CancelReservationCommand {
+        - facade : CampusParkingFacade
+        - reservationId : String
+        - updatedReservation : Reservation
+        + execute() : void
+        + getDescription() : String
+        + getUpdatedReservation() : Reservation
+    }
+
+    class CompleteReservationCommand {
+        - facade : CampusParkingFacade
+        - reservationId : String
+        - updatedReservation : Reservation
+        + execute() : void
+        + getDescription() : String
+        + getUpdatedReservation() : Reservation
+    }
+}
+
+package "campusparking.facade <<Facade & MVC Model Services>>" {
+    class CampusParkingFacade {
+        - driverRegistry : DriverRegistry
+        - spaceInventory : SpaceInventory
+        - conflictValidator : ConflictValidator
+        - reservations : Map<String, Reservation>
+        - observers : List<ParkingObserver>
+        - policyStrategy : ParkingPolicyStrategy
+        - reservationCounter : int
+        + registerDriver(driver : Driver) : void
+        + addParkingSpace(space : ParkingSpace) : void
+        + setPolicyStrategy(policyStrategy : ParkingPolicyStrategy) : void
+        + getPolicyStrategy() : ParkingPolicyStrategy
+        + getAvailableSpaces() : List<ParkingSpace>
+        + reserveSpace(driverId : String, spaceId : String, startHour : int, endHour : int) : Reservation
+        + cancelReservation(reservationId : String) : Reservation
+        + completeReservation(reservationId : String) : Reservation
+        + registerObserver(observer : ParkingObserver) : void
+        + removeObserver(observer : ParkingObserver) : void
+        + notifyObservers(eventType : String, reservation : Reservation, availableSpaces : int, totalSpaces : int) : void
+    }
+
+    class DriverRegistry {
+        - drivers : Map<String, Driver>
+        + register(driver : Driver) : void
+        + findById(driverId : String) : Driver
+        + getAllDrivers() : List<Driver>
+    }
+
+    class SpaceInventory {
+        - spaces : Map<String, ParkingSpace>
+        + addSpace(space : ParkingSpace) : void
+        + findById(spaceId : String) : ParkingSpace
+        + getAvailableSpaces() : List<ParkingSpace>
+        + countAvailableSpaces() : int
+        + countTotalSpaces() : int
+    }
+
+    class ConflictValidator {
+        + validateTimeWindow(startHour : int, endHour : int) : void
+        + validateNoOverlap(spaceId : String, startHour : int, endHour : int, existing : Collection<Reservation>) : void
+    }
+}
+
+package "campusparking.strategy <<Strategy Pattern>>" {
+    interface ParkingPolicyStrategy <<interface>> {
+        + isEligible(driver : Driver, space : ParkingSpace) : boolean
+        + calculateFee(driver : Driver, space : ParkingSpace, durationHours : int) : double
+        + getPolicyName() : String
+    }
+
+    class StudentPermitPolicy {
+        + isEligible(driver : Driver, space : ParkingSpace) : boolean
+        + calculateFee(driver : Driver, space : ParkingSpace, durationHours : int) : double
+    }
+
+    class StaffPriorityPolicy {
+        + isEligible(driver : Driver, space : ParkingSpace) : boolean
+        + calculateFee(driver : Driver, space : ParkingSpace, durationHours : int) : double
+    }
+
+    class VisitorHourlyPolicy {
+        + isEligible(driver : Driver, space : ParkingSpace) : boolean
+        + calculateFee(driver : Driver, space : ParkingSpace, durationHours : int) : double
+    }
+
+    class AccessiblePermitPolicy {
+        + isEligible(driver : Driver, space : ParkingSpace) : boolean
+        + calculateFee(driver : Driver, space : ParkingSpace, durationHours : int) : double
+    }
+}
+
+package "campusparking.observer <<Observer Pattern>>" {
+    interface ParkingSubject <<interface>> {
+        + registerObserver(observer : ParkingObserver) : void
+        + removeObserver(observer : ParkingObserver) : void
+        + notifyObservers(eventType : String, reservation : Reservation, availableSpaces : int, totalSpaces : int) : void
+    }
+
+    interface ParkingObserver <<interface>> {
+        + onReservationEvent(eventType : String, reservation : Reservation, availableSpaces : int, totalSpaces : int) : void
+    }
+
+    class DriverNotificationObserver {
+        + onReservationEvent(eventType : String, reservation : Reservation, availableSpaces : int, totalSpaces : int) : void
+    }
+
+    class OccupancyAuditLogObserver {
+        - auditLog : List<String>
+        + onReservationEvent(eventType : String, reservation : Reservation, availableSpaces : int, totalSpaces : int) : void
+        + getAuditLog() : List<String>
+    }
+}
+
+package "campusparking.state <<State Pattern>>" {
+    interface ReservationState <<interface>> {
+        + complete(reservation : Reservation) : void
+        + cancel(reservation : Reservation) : void
+        + getStatusName() : String
+    }
+
+    class ActiveState {
+        + complete(reservation : Reservation) : void
+        + cancel(reservation : Reservation) : void
+        + getStatusName() : String
+    }
+
+    class CompletedState {
+        + complete(reservation : Reservation) : void
+        + cancel(reservation : Reservation) : void
+        + getStatusName() : String
+    }
+
+    class CancelledState {
+        + complete(reservation : Reservation) : void
+        + cancel(reservation : Reservation) : void
+        + getStatusName() : String
+    }
+}
+
+package "campusparking.model <<MVC Model Entities>>" {
+    enum SpaceCategory <<enumeration>> {
+        STANDARD
+        PRIORITY
+        VISITOR
+        ACCESSIBLE
+    }
+
+    enum DriverCategory <<enumeration>> {
+        STUDENT
+        STAFF
+        VISITOR
+        ACCESSIBLE
+    }
+
+    class Vehicle {
+        - plateNumber : String
+        - vehicleType : String
+        + getPlateNumber() : String
+        + getVehicleType() : String
+    }
+
+    class Driver {
+        - driverId : String
+        - name : String
+        - category : DriverCategory
+        - vehicle : Vehicle
+    }
+
+    class ParkingSpace {
+        - spaceId : String
+        - zone : String
+        - category : SpaceCategory
+        - available : boolean
+        + markOccupied() : void
+        + markAvailable() : void
+    }
+
+    class Reservation {
+        - reservationId : String
+        - driver : Driver
+        - space : ParkingSpace
+        - startHour : int
+        - endHour : int
+        - fee : double
+        - policyName : String
+        - state : ReservationState
+        + complete() : void
+        + cancel() : void
+        + setState(state : ReservationState) : void
+        + getStatusName() : String
+        + isActive() : boolean
+    }
+}
+
+package "campusparking.support <<Supporting Concepts>>" {
+    class ParkingConfiguration <<Singleton>> {
+        - {static} instance : ParkingConfiguration
+        - campusName : String
+        - visitorParkingEnabled : boolean
+        - ParkingConfiguration()
+        + {static} getInstance() : ParkingConfiguration
+        + isVisitorParkingEnabled() : boolean
+        + setVisitorParkingEnabled(enabled : boolean) : void
+    }
+
+    class SpaceFactory <<Simple Factory>> {
+        + {static} createSpace(id : String, zone : String, category : SpaceCategory) : ParkingSpace
+    }
+}
+
+' MVC & Entry Wiring
+Main ..> ParkingController : creates & invokes
+Main ..> SpaceFactory : initializes spaces
+Main ..> ParkingConfiguration : configures
+ParkingController --> CampusParkingFacade : delegates queries
+ParkingController --> CommandInvoker : dispatches commands
+ParkingController --> ParkingConsoleView : updates UI
+ParkingController --> OccupancyAuditLogObserver : reads audit history
+ParkingController ..> ReserveSpaceCommand : instantiates
+ParkingController ..> CancelReservationCommand : instantiates
+ParkingController ..> CompleteReservationCommand : instantiates
+
+' Command Pattern Relationships
+CommandInvoker o--> ParkingCommand : executes & logs
+ReserveSpaceCommand ..|> ParkingCommand
+CancelReservationCommand ..|> ParkingCommand
+CompleteReservationCommand ..|> ParkingCommand
+ReserveSpaceCommand --> CampusParkingFacade : reserveSpace()
+CancelReservationCommand --> CampusParkingFacade : cancelReservation()
+CompleteReservationCommand --> CampusParkingFacade : completeReservation()
+
+' Facade Relationships
+CampusParkingFacade ..|> ParkingSubject
+CampusParkingFacade *--> DriverRegistry
+CampusParkingFacade *--> SpaceInventory
+CampusParkingFacade *--> ConflictValidator
+CampusParkingFacade o--> Reservation : manages
+CampusParkingFacade --> ParkingPolicyStrategy : active strategy
+CampusParkingFacade o--> ParkingObserver : notifies
+CampusParkingFacade ..> ParkingConfiguration : checks visitor setting
+DriverRegistry o--> Driver
+SpaceInventory o--> ParkingSpace
+ConflictValidator ..> Reservation : checks overlaps
+
+' Strategy Pattern Relationships
+StudentPermitPolicy ..|> ParkingPolicyStrategy
+StaffPriorityPolicy ..|> ParkingPolicyStrategy
+VisitorHourlyPolicy ..|> ParkingPolicyStrategy
+AccessiblePermitPolicy ..|> ParkingPolicyStrategy
+VisitorHourlyPolicy ..> ParkingConfiguration : checks visitorParkingEnabled
+ParkingPolicyStrategy ..> Driver
+ParkingPolicyStrategy ..> ParkingSpace
+
+' Observer Pattern Relationships
+DriverNotificationObserver ..|> ParkingObserver
+OccupancyAuditLogObserver ..|> ParkingObserver
+ParkingObserver ..> Reservation
+
+' State Pattern & Model Relationships
+Reservation o--> ReservationState : delegates lifecycle
+ActiveState ..|> ReservationState
+CompletedState ..|> ReservationState
+CancelledState ..|> ReservationState
+ActiveState ..> ParkingSpace : markAvailable()
+Driver --> Vehicle
+Driver --> DriverCategory
+ParkingSpace --> SpaceCategory
+Reservation --> Driver
+Reservation --> ParkingSpace
+SpaceFactory ..> ParkingSpace : creates
+@enduml
