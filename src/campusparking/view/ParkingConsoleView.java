@@ -8,11 +8,13 @@ import java.util.List;
 
 public class ParkingConsoleView {
     public void showBanner(String campusName) {
-        System.out.println("=== Campus Parking Management - " + campusName + " ===");
+        System.out.println("Campus Parking Management - " + campusName);
+        System.out.println("----------------------------------------");
     }
 
     public void showSection(String title) {
-        System.out.println("\n--- " + title + " ---");
+        System.out.println();
+        System.out.println("=== " + title + " ===");
     }
 
     public void showInfo(String message) {
@@ -20,70 +22,81 @@ public class ParkingConsoleView {
     }
 
     public void showPolicyChanged(String policyName) {
-        System.out.println("Switched policy to " + policyName);
+        System.out.println("Policy -> " + policyName);
     }
 
     public void showReservationSuccess(String action, Reservation reservation) {
         System.out.println(action + ": " + reservation);
+        System.out.println();
     }
 
     public void showError(String errorMessage) {
         System.out.println("Error: " + errorMessage);
+        System.out.println();
     }
 
     public void showSpaces(String header, List<ParkingSpace> spaces) {
         System.out.println(header + " (" + spaces.size() + "):");
         if (spaces.isEmpty()) {
             System.out.println("  none");
-            return;
+        } else {
+            for (ParkingSpace space : spaces) {
+                System.out.println("  - " + space);
+            }
         }
-        for (ParkingSpace space : spaces) {
-            System.out.println("  - " + space);
-        }
+        System.out.println();
     }
 
     public void showDrivers(List<Driver> drivers) {
         System.out.println("Drivers (" + drivers.size() + "):");
-        for (Driver driver : drivers) {
-            System.out.println("  - " + driver);
+        if (drivers.isEmpty()) {
+            System.out.println("  none");
+        } else {
+            for (Driver driver : drivers) {
+                System.out.println("  - " + driver);
+            }
         }
+        System.out.println();
     }
 
     public void showReservations(List<Reservation> reservations) {
         System.out.println("Reservations (" + reservations.size() + "):");
         if (reservations.isEmpty()) {
             System.out.println("  none");
-            return;
+        } else {
+            for (Reservation reservation : reservations) {
+                System.out.println("  - " + reservation);
+            }
         }
-        for (Reservation reservation : reservations) {
-            System.out.println("  - " + reservation);
-        }
+        System.out.println();
     }
 
     public void showAuditLog(List<String> entries) {
         System.out.println("Audit Log (" + entries.size() + "):");
         if (entries.isEmpty()) {
             System.out.println("  none");
-            return;
+        } else {
+            for (int i = 0; i < entries.size(); i++) {
+                System.out.println("  " + (i + 1) + ". " + entries.get(i));
+            }
         }
-        for (int i = 0; i < entries.size(); i++) {
-            System.out.println("  " + (i + 1) + ". " + entries.get(i));
-        }
+        System.out.println();
     }
 
     public void showCommandHistory(List<String> history) {
         System.out.println("Command History (" + history.size() + "):");
         if (history.isEmpty()) {
             System.out.println("  none");
-            return;
+        } else {
+            for (int i = 0; i < history.size(); i++) {
+                System.out.println("  " + (i + 1) + ". " + history.get(i));
+            }
         }
-        for (int i = 0; i < history.size(); i++) {
-            System.out.println("  " + (i + 1) + ". " + history.get(i));
-        }
+        System.out.println();
     }
 
     public void showMenu(String currentPolicyName) {
-        System.out.println("\n--- Menu (" + currentPolicyName + ") ---");
+        System.out.println("=== Menu (Policy: " + currentPolicyName + ") ===");
         System.out.println("1. View Available Spaces");
         System.out.println("2. Reserve Space");
         System.out.println("3. Cancel Reservation");

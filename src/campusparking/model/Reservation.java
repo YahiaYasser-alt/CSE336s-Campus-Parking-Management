@@ -84,11 +84,9 @@ public class Reservation {
 
     @Override
     public String toString() {
-        return reservationId + " | " + driver.getName() + " (" + driver.getDriverId() + ")"
-                + " | Space: " + space.getSpaceId()
-                + " | " + startHour + ":00-" + endHour + ":00"
-                + " | Fee: $" + fee
-                + " | " + policyName
-                + " | " + getStatusName();
+        return reservationId + " [" + getStatusName() + "] "
+                + driver.getName() + " -> " + space.getSpaceId()
+                + " (" + startHour + ":00-" + endHour + ":00"
+                + ", $" + fee + ", " + policyName + ")";
     }
 }
