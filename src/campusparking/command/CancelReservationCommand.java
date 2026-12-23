@@ -9,9 +9,6 @@ public class CancelReservationCommand implements ParkingCommand {
     private Reservation updatedReservation;
 
     public CancelReservationCommand(CampusParkingFacade facade, String reservationId) {
-        if (facade == null) {
-            throw new IllegalArgumentException("Facade cannot be null.");
-        }
         this.facade = facade;
         this.reservationId = reservationId;
     }
@@ -22,8 +19,13 @@ public class CancelReservationCommand implements ParkingCommand {
     }
 
     @Override
+    public void undo() {
+        throw new IllegalStateException("Cannot undo cancel on terminal reservation " + reservationId);
+    }
+
+    @Override
     public String getDescription() {
-        return String.format("CancelReservation(id=%s)", reservationId);
+        return "CancelReservation(" + reservationId + ")";
     }
 
     public Reservation getUpdatedReservation() {

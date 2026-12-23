@@ -8,7 +8,6 @@ skinparam linetype ortho
 package "campusparking (Entry Point)" {
     class Main {
         + {static} main(args : String[]) : void
-        - {static} runScenarioDemo(...) : void
     }
 }
 
@@ -44,6 +43,7 @@ package "campusparking.controller <<MVC Controller>>" {
         + reserveSpace(driverId : String, spaceId : String, startHour : int, endHour : int) : Reservation
         + cancelReservation(reservationId : String) : Reservation
         + completeReservation(reservationId : String) : Reservation
+        + undoLastCommand() : void
         + showAvailableSpaces() : void
         + showAuditLog() : void
         + showCommandHistory() : void
@@ -54,12 +54,23 @@ package "campusparking.controller <<MVC Controller>>" {
 package "campusparking.command <<Command Pattern>>" {
     interface ParkingCommand <<interface>> {
         + execute() : void
+        + undo() : void
+        + getDescription() : String
+    }
+
+    class NoCommand {
+        + execute() : void
+        + undo() : void
         + getDescription() : String
     }
 
     class CommandInvoker {
+        - command : ParkingCommand
+        - lastCommand : ParkingCommand
         - commandHistory : List<String>
+        + setCommand(command : ParkingCommand) : void
         + executeCommand(command : ParkingCommand) : void
+        + undoLastCommand() : void
         + getCommandHistory() : List<String>
     }
 
@@ -71,6 +82,7 @@ package "campusparking.command <<Command Pattern>>" {
         - endHour : int
         - createdReservation : Reservation
         + execute() : void
+        + undo() : void
         + getDescription() : String
         + getCreatedReservation() : Reservation
     }
@@ -80,6 +92,7 @@ package "campusparking.command <<Command Pattern>>" {
         - reservationId : String
         - updatedReservation : Reservation
         + execute() : void
+        + undo() : void
         + getDescription() : String
         + getUpdatedReservation() : Reservation
     }
@@ -89,6 +102,7 @@ package "campusparking.command <<Command Pattern>>" {
         - reservationId : String
         - updatedReservation : Reservation
         + execute() : void
+        + undo() : void
         + getDescription() : String
         + getUpdatedReservation() : Reservation
     }
@@ -99,7 +113,7 @@ package "campusparking.facade <<Facade & MVC Model Services>>" {
         - driverRegistry : DriverRegistry
         - spaceInventory : SpaceInventory
         - conflictValidator : ConflictValidator
-        - reservations : Map<String, Reservation>
+        - reservations : List<Reservation>
         - observers : List<ParkingObserver>
         - policyStrategy : ParkingPolicyStrategy
         - reservationCounter : int
@@ -117,14 +131,14 @@ package "campusparking.facade <<Facade & MVC Model Services>>" {
     }
 
     class DriverRegistry {
-        - drivers : Map<String, Driver>
+        - drivers : List<Driver>
         + register(driver : Driver) : void
         + findById(driverId : String) : Driver
         + getAllDrivers() : List<Driver>
     }
 
     class SpaceInventory {
-        - spaces : Map<String, ParkingSpace>
+        - spaces : List<ParkingSpace>
         + addSpace(space : ParkingSpace) : void
         + findById(spaceId : String) : ParkingSpace
         + getAvailableSpaces() : List<ParkingSpace>
@@ -134,7 +148,7 @@ package "campusparking.facade <<Facade & MVC Model Services>>" {
 
     class ConflictValidator {
         + validateTimeWindow(startHour : int, endHour : int) : void
-        + validateNoOverlap(spaceId : String, startHour : int, endHour : int, existing : Collection<Reservation>) : void
+        + validateNoOverlap(spaceId : String, startHour : int, endHour : int, existing : List<Reservation>) : void
     }
 }
 
@@ -146,21 +160,25 @@ package "campusparking.strategy <<Strategy Pattern>>" {
     }
 
     class StudentPermitPolicy {
+        + getPolicyName() : String
         + isEligible(driver : Driver, space : ParkingSpace) : boolean
         + calculateFee(driver : Driver, space : ParkingSpace, durationHours : int) : double
     }
 
     class StaffPriorityPolicy {
+        + getPolicyName() : String
         + isEligible(driver : Driver, space : ParkingSpace) : boolean
         + calculateFee(driver : Driver, space : ParkingSpace, durationHours : int) : double
     }
 
     class VisitorHourlyPolicy {
+        + getPolicyName() : String
         + isEligible(driver : Driver, space : ParkingSpace) : boolean
         + calculateFee(driver : Driver, space : ParkingSpace, durationHours : int) : double
     }
 
     class AccessiblePermitPolicy {
+        + getPolicyName() : String
         + isEligible(driver : Driver, space : ParkingSpace) : boolean
         + calculateFee(driver : Driver, space : ParkingSpace, durationHours : int) : double
     }
@@ -190,26 +208,32 @@ package "campusparking.observer <<Observer Pattern>>" {
 
 package "campusparking.state <<State Pattern>>" {
     interface ReservationState <<interface>> {
-        + complete(reservation : Reservation) : void
-        + cancel(reservation : Reservation) : void
+        + complete() : void
+        + cancel() : void
         + getStatusName() : String
     }
 
     class ActiveState {
-        + complete(reservation : Reservation) : void
-        + cancel(reservation : Reservation) : void
+        - reservation : Reservation
+        + ActiveState(reservation : Reservation)
+        + complete() : void
+        + cancel() : void
         + getStatusName() : String
     }
 
     class CompletedState {
-        + complete(reservation : Reservation) : void
-        + cancel(reservation : Reservation) : void
+        - reservation : Reservation
+        + CompletedState(reservation : Reservation)
+        + complete() : void
+        + cancel() : void
         + getStatusName() : String
     }
 
     class CancelledState {
-        + complete(reservation : Reservation) : void
-        + cancel(reservation : Reservation) : void
+        - reservation : Reservation
+        + CancelledState(reservation : Reservation)
+        + complete() : void
+        + cancel() : void
         + getStatusName() : String
     }
 }
@@ -299,6 +323,7 @@ ParkingController ..> CompleteReservationCommand : instantiates
 
 ' Command Pattern Relationships
 CommandInvoker o--> ParkingCommand : executes & logs
+NoCommand ..|> ParkingCommand
 ReserveSpaceCommand ..|> ParkingCommand
 CancelReservationCommand ..|> ParkingCommand
 CompleteReservationCommand ..|> ParkingCommand
@@ -338,6 +363,9 @@ Reservation o--> ReservationState : delegates lifecycle
 ActiveState ..|> ReservationState
 CompletedState ..|> ReservationState
 CancelledState ..|> ReservationState
+ActiveState --> Reservation : reservation
+CompletedState --> Reservation : reservation
+CancelledState --> Reservation : reservation
 ActiveState ..> ParkingSpace : markAvailable()
 Driver --> Vehicle
 Driver --> DriverCategory

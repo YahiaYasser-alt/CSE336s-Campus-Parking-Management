@@ -98,6 +98,15 @@ public class ParkingController {
         }
     }
 
+    public void undoLastCommand() {
+        try {
+            commandInvoker.undoLastCommand();
+            view.showInfo("Undo executed.");
+        } catch (IllegalArgumentException | IllegalStateException ex) {
+            view.showError(ex.getMessage());
+        }
+    }
+
     public void showAvailableSpaces() {
         view.showSpaces("Available Parking Spaces", facade.getAvailableSpaces());
     }
@@ -136,11 +145,12 @@ public class ParkingController {
                 case "3" -> handleInteractiveCancel(scanner);
                 case "4" -> handleInteractiveComplete(scanner);
                 case "5" -> showAuditLog();
+                case "6" -> undoLastCommand();
                 case "0" -> {
                     view.showExit();
                     return;
                 }
-                default -> view.showError("Invalid menu choice '" + choice + "'. Please select 0-5.");
+                default -> view.showError("Invalid menu choice '" + choice + "'. Please select 0-6.");
             }
         }
     }
@@ -159,9 +169,7 @@ public class ParkingController {
             case "3" -> switchPolicy(new VisitorHourlyPolicy());
             case "4" -> switchPolicy(new AccessiblePermitPolicy());
             case "0", "" -> view.showInfo("Keeping policy: " + facade.getPolicyStrategy().getPolicyName());
-            default -> {
-                view.showError("Invalid policy selection. Keeping current policy.");
-            }
+            default -> view.showError("Invalid policy selection. Keeping current policy.");
         }
 
         String driverId = readLine(scanner, "Driver ID (e.g., DRV-STU-1): ");

@@ -5,31 +5,24 @@ import campusparking.model.Reservation;
 public class DriverNotificationObserver implements ParkingObserver {
     @Override
     public void onReservationEvent(String eventType, Reservation reservation, int availableSpaces, int totalSpaces) {
-        String message = switch (eventType) {
-            case "CREATED" -> String.format(
-                    "Booking confirmed for %s (%s) at space %s (%02d:00-%02d:00, fee: $%.2f).",
-                    reservation.getDriver().getName(),
-                    reservation.getReservationId(),
-                    reservation.getSpace().getSpaceId(),
-                    reservation.getStartHour(),
-                    reservation.getEndHour(),
-                    reservation.getFee());
-            case "COMPLETED" -> String.format(
-                    "Session completed for %s (%s). Space %s is now released.",
-                    reservation.getDriver().getName(),
-                    reservation.getReservationId(),
-                    reservation.getSpace().getSpaceId());
-            case "CANCELLED" -> String.format(
-                    "Reservation %s cancelled for %s. Space %s has been released.",
-                    reservation.getReservationId(),
-                    reservation.getDriver().getName(),
-                    reservation.getSpace().getSpaceId());
-            default -> String.format(
-                    "Reservation %s updated [%s] for %s.",
-                    reservation.getReservationId(),
-                    eventType,
-                    reservation.getDriver().getName());
-        };
-        System.out.println("  [Driver Notification] " + message);
+        String driverName = reservation.getDriver().getName();
+        String resId = reservation.getReservationId();
+        String spaceId = reservation.getSpace().getSpaceId();
+
+        if ("CREATED".equals(eventType)) {
+            System.out.println("[Driver Notification] Booking confirmed for " + driverName
+                    + " (" + resId + ") at " + spaceId
+                    + " (" + reservation.getStartHour() + ":00-" + reservation.getEndHour() + ":00"
+                    + ", fee: $" + reservation.getFee() + ")");
+        } else if ("COMPLETED".equals(eventType)) {
+            System.out.println("[Driver Notification] Session completed for " + driverName
+                    + " (" + resId + "). Space " + spaceId + " released.");
+        } else if ("CANCELLED".equals(eventType)) {
+            System.out.println("[Driver Notification] Reservation " + resId
+                    + " cancelled for " + driverName + ". Space " + spaceId + " released.");
+        } else {
+            System.out.println("[Driver Notification] Reservation " + resId
+                    + " updated (" + eventType + ") for " + driverName);
+        }
     }
 }

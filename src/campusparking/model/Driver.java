@@ -7,20 +7,8 @@ public class Driver {
     private final Vehicle vehicle;
 
     public Driver(String driverId, String name, DriverCategory category, Vehicle vehicle) {
-        if (driverId == null || driverId.isBlank()) {
-            throw new IllegalArgumentException("Driver ID cannot be empty.");
-        }
-        if (name == null || name.isBlank()) {
-            throw new IllegalArgumentException("Driver name cannot be empty.");
-        }
-        if (category == null) {
-            throw new IllegalArgumentException("Driver category is required.");
-        }
-        if (vehicle == null) {
-            throw new IllegalArgumentException("Driver vehicle is required.");
-        }
-        this.driverId = driverId.trim();
-        this.name = name.trim();
+        this.driverId = driverId;
+        this.name = name;
         this.category = category;
         this.vehicle = vehicle;
     }
@@ -43,6 +31,6 @@ public class Driver {
 
     @Override
     public String toString() {
-        return String.format("%s (%s, %s, %s)", name, driverId, category, vehicle);
+        return name + " (" + driverId + ", " + category + ", " + vehicle + ")";
     }
 }

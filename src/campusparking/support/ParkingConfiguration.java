@@ -1,8 +1,7 @@
 package campusparking.support;
 
-public final class ParkingConfiguration {
-    private static volatile ParkingConfiguration instance;
-
+public class ParkingConfiguration {
+    private static ParkingConfiguration instance;
     private String campusName;
     private boolean visitorParkingEnabled;
 
@@ -11,13 +10,9 @@ public final class ParkingConfiguration {
         this.visitorParkingEnabled = true;
     }
 
-    public static ParkingConfiguration getInstance() {
+    public static synchronized ParkingConfiguration getInstance() {
         if (instance == null) {
-            synchronized (ParkingConfiguration.class) {
-                if (instance == null) {
-                    instance = new ParkingConfiguration();
-                }
-            }
+            instance = new ParkingConfiguration();
         }
         return instance;
     }
@@ -27,8 +22,8 @@ public final class ParkingConfiguration {
     }
 
     public void setCampusName(String campusName) {
-        if (campusName == null || campusName.isBlank()) {
-            throw new IllegalArgumentException("Campus name cannot be empty.");
+        if (campusName == null || campusName.trim().isEmpty()) {
+            throw new IllegalArgumentException("Campus name cannot be empty");
         }
         this.campusName = campusName.trim();
     }

@@ -3,36 +3,37 @@ package campusparking.facade;
 import campusparking.model.Driver;
 
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
 
 public class DriverRegistry {
-    private final Map<String, Driver> drivers = new LinkedHashMap<>();
+    private final List<Driver> drivers = new ArrayList<>();
 
     public void register(Driver driver) {
-        if (driver == null) {
-            throw new IllegalArgumentException("Driver cannot be null.");
+        if (driver == null || driver.getDriverId() == null || driver.getDriverId().trim().isEmpty()) {
+            throw new IllegalArgumentException("Driver and driver ID cannot be empty");
         }
-        if (drivers.containsKey(driver.getDriverId())) {
-            throw new IllegalArgumentException("Driver ID already registered: " + driver.getDriverId());
+        for (Driver existing : drivers) {
+            if (existing.getDriverId().equals(driver.getDriverId())) {
+                throw new IllegalArgumentException("Driver ID already registered: " + driver.getDriverId());
+            }
         }
-        drivers.put(driver.getDriverId(), driver);
+        drivers.add(driver);
     }
 
     public Driver findById(String driverId) {
-        if (driverId == null || driverId.isBlank()) {
-            throw new IllegalArgumentException("Driver ID cannot be empty.");
+        if (driverId == null || driverId.trim().isEmpty()) {
+            throw new IllegalArgumentException("Driver ID cannot be empty");
         }
-        Driver driver = drivers.get(driverId.trim());
-        if (driver == null) {
-            throw new IllegalArgumentException("Unknown driver ID: " + driverId);
+        String id = driverId.trim();
+        for (Driver driver : drivers) {
+            if (driver.getDriverId().equals(id)) {
+                return driver;
+            }
         }
-        return driver;
+        throw new IllegalArgumentException("Unknown driver ID: " + driverId);
     }
 
     public List<Driver> getAllDrivers() {
-        return Collections.unmodifiableList(new ArrayList<>(drivers.values()));
+        return new ArrayList<>(drivers);
     }
 }

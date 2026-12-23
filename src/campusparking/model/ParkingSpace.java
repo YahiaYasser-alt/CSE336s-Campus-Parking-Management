@@ -7,17 +7,8 @@ public class ParkingSpace {
     private boolean available;
 
     public ParkingSpace(String spaceId, String zone, SpaceCategory category) {
-        if (spaceId == null || spaceId.isBlank()) {
-            throw new IllegalArgumentException("Space ID cannot be empty.");
-        }
-        if (zone == null || zone.isBlank()) {
-            throw new IllegalArgumentException("Parking zone cannot be empty.");
-        }
-        if (category == null) {
-            throw new IllegalArgumentException("Space category is required.");
-        }
-        this.spaceId = spaceId.trim();
-        this.zone = zone.trim();
+        this.spaceId = spaceId;
+        this.zone = zone;
         this.category = category;
         this.available = true;
     }
@@ -48,7 +39,6 @@ public class ParkingSpace {
 
     @Override
     public String toString() {
-        return String.format("%s [Zone %s | %s | %s]",
-                spaceId, zone, category, available ? "AVAILABLE" : "OCCUPIED");
+        return spaceId + " [Zone " + zone + " | " + category + " | " + (available ? "AVAILABLE" : "OCCUPIED") + "]";
     }
 }

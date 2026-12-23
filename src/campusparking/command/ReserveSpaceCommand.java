@@ -12,9 +12,6 @@ public class ReserveSpaceCommand implements ParkingCommand {
     private Reservation createdReservation;
 
     public ReserveSpaceCommand(CampusParkingFacade facade, String driverId, String spaceId, int startHour, int endHour) {
-        if (facade == null) {
-            throw new IllegalArgumentException("Facade cannot be null.");
-        }
         this.facade = facade;
         this.driverId = driverId;
         this.spaceId = spaceId;
@@ -28,9 +25,15 @@ public class ReserveSpaceCommand implements ParkingCommand {
     }
 
     @Override
+    public void undo() {
+        if (createdReservation != null && createdReservation.isActive()) {
+            facade.cancelReservation(createdReservation.getReservationId());
+        }
+    }
+
+    @Override
     public String getDescription() {
-        return String.format("ReserveSpace(driver=%s, space=%s, %02d:00-%02d:00)",
-                driverId, spaceId, startHour, endHour);
+        return "ReserveSpace(" + driverId + ", " + spaceId + ", " + startHour + ":00-" + endHour + ":00)";
     }
 
     public Reservation getCreatedReservation() {

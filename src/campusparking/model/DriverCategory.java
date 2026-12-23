@@ -1,8 +1,5 @@
 package campusparking.model;
 
 public enum DriverCategory {
-    STUDENT,
-    STAFF,
-    VISITOR,
-    ACCESSIBLE
+    STUDENT, STAFF, VISITOR, ACCESSIBLE
 }

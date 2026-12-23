@@ -7,7 +7,10 @@ import campusparking.model.SpaceCategory;
 import campusparking.support.ParkingConfiguration;
 
 public class VisitorHourlyPolicy implements ParkingPolicyStrategy {
-    private static final double HOURLY_RATE = 4.50;
+    @Override
+    public String getPolicyName() {
+        return "VisitorHourlyPolicy";
+    }
 
     @Override
     public boolean isEligible(Driver driver, ParkingSpace space) {
@@ -21,9 +24,6 @@ public class VisitorHourlyPolicy implements ParkingPolicyStrategy {
 
     @Override
     public double calculateFee(Driver driver, ParkingSpace space, int durationHours) {
-        if (durationHours <= 0) {
-            throw new IllegalArgumentException("Duration must be positive.");
-        }
-        return HOURLY_RATE * durationHours;
+        return 4.5 * durationHours;
     }
 }

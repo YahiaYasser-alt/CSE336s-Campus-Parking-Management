@@ -3,16 +3,22 @@ package campusparking.state;
 import campusparking.model.Reservation;
 
 public class ActiveState implements ReservationState {
-    @Override
-    public void complete(Reservation reservation) {
-        reservation.getSpace().markAvailable();
-        reservation.setState(new CompletedState());
+    private final Reservation reservation;
+
+    public ActiveState(Reservation reservation) {
+        this.reservation = reservation;
     }
 
     @Override
-    public void cancel(Reservation reservation) {
+    public void complete() {
         reservation.getSpace().markAvailable();
-        reservation.setState(new CancelledState());
+        reservation.setState(new CompletedState(reservation));
+    }
+
+    @Override
+    public void cancel() {
+        reservation.getSpace().markAvailable();
+        reservation.setState(new CancelledState(reservation));
     }
 
     @Override

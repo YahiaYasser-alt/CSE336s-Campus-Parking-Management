@@ -50,8 +50,8 @@ Project/
   2. **Strategy (`campusparking.strategy`):** Dynamically swaps eligibility and fee policies (`StudentPermitPolicy`, `StaffPriorityPolicy`, `VisitorHourlyPolicy`, `AccessiblePermitPolicy`) on `CampusParkingFacade`.
   3. **Observer (`campusparking.observer`):** Broadcasts `CREATED`, `CANCELLED`, and `COMPLETED` reservation events to `DriverNotificationObserver` and `OccupancyAuditLogObserver`.
 - **Additional Patterns (3, including 2 Breadth Patterns):**
-  4. **State (`campusparking.state` — Breadth #1):** Enforces `ACTIVE -> COMPLETED | CANCELLED` lifecycle transitions and releases parking spaces via `ActiveState`, `CompletedState`, and `CancelledState`.
-  5. **Command (`campusparking.command` — Breadth #2):** Encapsulates reservations, cancellations, and completions as `ParkingCommand` objects executed and audited by `CommandInvoker`.
+  4. **State (`campusparking.state` — Breadth #1):** `ReservationState`, `ActiveState`, `CompletedState`, `CancelledState` (each concrete state holds a reference to `Reservation` and enforces `ACTIVE -> COMPLETED | CANCELLED` transitions).
+  5. **Command (`campusparking.command` — Breadth #2):** `ParkingCommand` (`execute()`, `undo()`, `getDescription()`), `NoCommand` (Null Object), `ReserveSpaceCommand`, `CancelReservationCommand`, `CompleteReservationCommand`, and `CommandInvoker` (one-level undo + command history).
   6. **Facade (`campusparking.facade`):** Shields `ParkingController` and commands behind `CampusParkingFacade` over `DriverRegistry`, `SpaceInventory`, `ConflictValidator`, policies, state transitions, and observers.
 - **Supporting Course Concepts (2):**
   7. **Singleton (`ParkingConfiguration`):** Holds global `campusName` and `visitorParkingEnabled` settings.
@@ -103,4 +103,5 @@ When `campusparking.Main` runs, it automatically executes the full Scenario C wa
     - `3. Cancel Reservation`
     - `4. Complete Reservation`
     - `5. View Audit Log`
+    - `6. Undo Last Command`
     - `0. Exit`

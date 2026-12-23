@@ -8,36 +8,28 @@ import campusparking.model.SpaceCategory;
 import campusparking.observer.ParkingObserver;
 import campusparking.observer.ParkingSubject;
 import campusparking.strategy.ParkingPolicyStrategy;
-import campusparking.strategy.StudentPermitPolicy;
 import campusparking.support.ParkingConfiguration;
 
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
 
 public class CampusParkingFacade implements ParkingSubject {
     private final DriverRegistry driverRegistry;
     private final SpaceInventory spaceInventory;
     private final ConflictValidator conflictValidator;
-    private final Map<String, Reservation> reservations;
+    private final List<Reservation> reservations;
     private final List<ParkingObserver> observers;
     private ParkingPolicyStrategy policyStrategy;
     private int reservationCounter;
 
-    public CampusParkingFacade() {
-        this(new StudentPermitPolicy());
-    }
-
     public CampusParkingFacade(ParkingPolicyStrategy initialPolicy) {
         if (initialPolicy == null) {
-            throw new IllegalArgumentException("Initial parking policy cannot be null.");
+            throw new IllegalArgumentException("Initial parking policy cannot be null");
         }
         this.driverRegistry = new DriverRegistry();
         this.spaceInventory = new SpaceInventory();
         this.conflictValidator = new ConflictValidator();
-        this.reservations = new LinkedHashMap<>();
+        this.reservations = new ArrayList<>();
         this.observers = new ArrayList<>();
         this.policyStrategy = initialPolicy;
         this.reservationCounter = 1000;
@@ -53,7 +45,7 @@ public class CampusParkingFacade implements ParkingSubject {
 
     public void setPolicyStrategy(ParkingPolicyStrategy policyStrategy) {
         if (policyStrategy == null) {
-            throw new IllegalArgumentException("Policy strategy cannot be null.");
+            throw new IllegalArgumentException("Policy strategy cannot be null");
         }
         this.policyStrategy = policyStrategy;
     }
@@ -75,18 +67,20 @@ public class CampusParkingFacade implements ParkingSubject {
     }
 
     public List<Reservation> getAllReservations() {
-        return Collections.unmodifiableList(new ArrayList<>(reservations.values()));
+        return new ArrayList<>(reservations);
     }
 
     public Reservation getReservation(String reservationId) {
-        if (reservationId == null || reservationId.isBlank()) {
-            throw new IllegalArgumentException("Reservation ID cannot be empty.");
+        if (reservationId == null || reservationId.trim().isEmpty()) {
+            throw new IllegalArgumentException("Reservation ID cannot be empty");
         }
-        Reservation reservation = reservations.get(reservationId.trim());
-        if (reservation == null) {
-            throw new IllegalArgumentException("Unknown reservation ID: " + reservationId);
+        String id = reservationId.trim();
+        for (Reservation reservation : reservations) {
+            if (reservation.getReservationId().equals(id)) {
+                return reservation;
+            }
         }
-        return reservation;
+        throw new IllegalArgumentException("Unknown reservation ID: " + reservationId);
     }
 
     public Reservation reserveSpace(String driverId, String spaceId, int startHour, int endHour) {
@@ -96,20 +90,17 @@ public class CampusParkingFacade implements ParkingSubject {
 
         if ((driver.getCategory() == DriverCategory.VISITOR || space.getCategory() == SpaceCategory.VISITOR)
                 && !ParkingConfiguration.getInstance().isVisitorParkingEnabled()) {
-            throw new IllegalStateException("Visitor parking is currently disabled in campus configuration.");
+            throw new IllegalStateException("Visitor parking is currently disabled");
         }
 
         if (!policyStrategy.isEligible(driver, space)) {
             throw new IllegalStateException(
-                    String.format("Policy violation [%s]: %s driver %s is not eligible for %s space %s.",
-                            policyStrategy.getPolicyName(),
-                            driver.getCategory(),
-                            driver.getDriverId(),
-                            space.getCategory(),
-                            space.getSpaceId()));
+                    "Policy violation [" + policyStrategy.getPolicyName() + "]: "
+                            + driver.getCategory() + " driver " + driver.getDriverId()
+                            + " cannot book " + space.getCategory() + " space " + space.getSpaceId());
         }
 
-        conflictValidator.validateNoOverlap(space.getSpaceId(), startHour, endHour, reservations.values());
+        conflictValidator.validateNoOverlap(space.getSpaceId(), startHour, endHour, reservations);
 
         int durationHours = endHour - startHour;
         double fee = policyStrategy.calculateFee(driver, space, durationHours);
@@ -123,7 +114,7 @@ public class CampusParkingFacade implements ParkingSubject {
                 endHour,
                 fee,
                 policyStrategy.getPolicyName());
-        reservations.put(reservationId, reservation);
+        reservations.add(reservation);
 
         notifyObservers(
                 "CREATED",
@@ -160,7 +151,7 @@ public class CampusParkingFacade implements ParkingSubject {
     }
 
     private void syncSpaceOccupancy(ParkingSpace space) {
-        for (Reservation r : reservations.values()) {
+        for (Reservation r : reservations) {
             if (r.isActive() && r.getSpace().getSpaceId().equals(space.getSpaceId())) {
                 space.markOccupied();
                 return;
@@ -171,9 +162,10 @@ public class CampusParkingFacade implements ParkingSubject {
 
     @Override
     public void registerObserver(ParkingObserver observer) {
-        if (observer != null && !observers.contains(observer)) {
-            observers.add(observer);
+        if (observer == null || observers.contains(observer)) {
+            return;
         }
+        observers.add(observer);
     }
 
     @Override
@@ -183,7 +175,7 @@ public class CampusParkingFacade implements ParkingSubject {
 
     @Override
     public void notifyObservers(String eventType, Reservation reservation, int availableSpaces, int totalSpaces) {
-        for (ParkingObserver observer : observers) {
+        for (ParkingObserver observer : new ArrayList<>(observers)) {
             observer.onReservationEvent(eventType, reservation, availableSpaces, totalSpaces);
         }
     }

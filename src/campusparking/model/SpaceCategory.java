@@ -1,8 +1,5 @@
 package campusparking.model;
 
 public enum SpaceCategory {
-    STANDARD,
-    PRIORITY,
-    VISITOR,
-    ACCESSIBLE
+    STANDARD, PRIORITY, VISITOR, ACCESSIBLE
 }

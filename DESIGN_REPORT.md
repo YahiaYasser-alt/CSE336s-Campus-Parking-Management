@@ -55,24 +55,26 @@ Each of the six required patterns addresses a concrete design problem in the par
 ### 2.4 Enforcing Reservation Lifecycle Transitions — **State (Breadth Pattern #1)**
 - **Design Problem:** A reservation behaves differently depending on its lifecycle phase. An `ACTIVE` reservation can be completed or cancelled (releasing its parking space), whereas a `COMPLETED` or `CANCELLED` reservation must reject any further state transitions. Checking `String` or `enum` status flags with repeated conditionals across methods scatters lifecycle rules.
 - **Chosen Solution:** The **State** pattern (`campusparking.state`):
-  - `Reservation` holds `private ReservationState state` (initialized to `ActiveState`) and delegates `complete()` and `cancel()` directly to the current state object.
-  - `ActiveState` marks the associated `ParkingSpace` available and transitions `Reservation` to `CompletedState` or `CancelledState`.
+  - `Reservation` holds `private ReservationState state` (initialized to `new ActiveState(this)`) and delegates `complete()` and `cancel()` directly to the current state object.
+  - Each concrete state (`ActiveState`, `CompletedState`, `CancelledState`) holds `private final Reservation reservation` passed to its constructor.
+  - `ActiveState` marks the associated `ParkingSpace` available and transitions `Reservation` to `new CompletedState(reservation)` or `new CancelledState(reservation)`.
   - `CompletedState` and `CancelledState` reject both `complete()` and `cancel()` by throwing `IllegalStateException("Reservation is already COMPLETED.")` or `IllegalStateException("Reservation is already CANCELLED.")`.
 
 ### 2.5 Encapsulating User Operations and Execution History — **Command (Breadth Pattern #2)**
 - **Design Problem:** User actions (`reserve`, `cancel`, `complete`) should be decoupled from the controller so that requests can be dispatched uniformly, logged with parameters and outcomes, and extended without bloating controller methods.
 - **Chosen Solution:** The **Command** pattern (`campusparking.command`):
-  - `ParkingCommand` declares `execute()` and `getDescription()`.
-  - `ReserveSpaceCommand`, `CancelReservationCommand`, and `CompleteReservationCommand` bind the target parameters to `CampusParkingFacade`.
-  - `CommandInvoker` runs commands via `executeCommand(ParkingCommand)` and records `[SUCCESS]` or `[FAILED]` entries in `commandHistory` while allowing validation/state exceptions to propagate to `ParkingController` for clean UI error reporting.
+  - `ParkingCommand` declares `execute()`, `undo()`, and `getDescription()`.
+  - `NoCommand` implements the Null Object pattern so `CommandInvoker` avoids null checks when no command is loaded or undo is pressed twice.
+  - `ReserveSpaceCommand`, `CancelReservationCommand`, and `CompleteReservationCommand` bind the target parameters to `CampusParkingFacade` (`ReserveSpaceCommand.undo()` cancels the created active reservation, while terminal cancel/complete commands reject undo with `IllegalStateException`).
+  - `CommandInvoker` maintains `command`, `lastCommand` (initialized to `new NoCommand()`), and `commandHistory`, executing commands via `executeCommand(ParkingCommand)` and supporting one-level undo via `undoLastCommand()`.
 
 ### 2.6 Simplifying Subsystem Coordination — **Facade**
 - **Design Problem:** Completing a single parking operation requires coordinating five internal collaborators: `DriverRegistry` (driver lookup), `SpaceInventory` (space lookup and availability counts), `ConflictValidator` (time-window and overlap detection), `ParkingPolicyStrategy` (eligibility and fee calculation), `Reservation` state transitions, and `ParkingObserver` notifications. Exposing all of these to `ParkingController` and commands creates high coupling.
 - **Chosen Solution:** `CampusParkingFacade` (`campusparking.facade`) provides a concise, cohesive API (`registerDriver`, `addParkingSpace`, `setPolicyStrategy`, `getAvailableSpaces`, `reserveSpace`, `cancelReservation`, `completeReservation`) that coordinates the entire subsystem behind a single entry point.
 
 ### 2.7 Supporting Course Concepts (Distinct from the 6 Core Patterns)
-- **Singleton (`campusparking.support.ParkingConfiguration`):** Uses thread-safe double-checked locking to maintain campus-wide runtime settings (`campusName` and `visitorParkingEnabled`), consulted by both `CampusParkingFacade` and `VisitorHourlyPolicy`.
-- **Simple Factory (`campusparking.support.SpaceFactory`):** Centralizes `ParkingSpace` construction (`createSpace(id, zone, category)`) with category validation, keeping initialization concise in `Main`.
+- **Singleton (`campusparking.support.ParkingConfiguration`):** Uses lazy `synchronized getInstance()` initialization to maintain campus-wide runtime settings (`campusName` and `visitorParkingEnabled`), consulted by both `CampusParkingFacade` and `VisitorHourlyPolicy`.
+- **Simple Factory (`campusparking.support.SpaceFactory`):** Centralizes `ParkingSpace` construction (`createSpace(id, zone, category)`) using a `switch` expression to resolve default zones per category (`STANDARD -> A`, `PRIORITY -> B`, `VISITOR -> C`, `ACCESSIBLE -> A`) and validate the category.
 
 These two concepts support configuration and object creation cleanly without replacing any of the six required patterns.
 
@@ -96,7 +98,7 @@ These two concepts support configuration and object creation cleanly without rep
 | **State** *(Breadth #1)* | State Interface | `ReservationState` | `campusparking.state` |
 | **State** *(Breadth #1)* | Concrete States | `ActiveState`, `CompletedState`, `CancelledState` | `campusparking.state` |
 | **Command** *(Breadth #2)* | Command Interface | `ParkingCommand` | `campusparking.command` |
-| **Command** *(Breadth #2)* | Concrete Commands | `ReserveSpaceCommand`, `CancelReservationCommand`, `CompleteReservationCommand` | `campusparking.command` |
+| **Command** *(Breadth #2)* | Concrete Commands | `ReserveSpaceCommand`, `CancelReservationCommand`, `CompleteReservationCommand`, `NoCommand` | `campusparking.command` |
 | **Command** *(Breadth #2)* | Invoker | `CommandInvoker` | `campusparking.command` |
 | **Facade** | Facade | `CampusParkingFacade` | `campusparking.facade` |
 | **Facade** | Subsystem Components | `DriverRegistry`, `SpaceInventory`, `ConflictValidator` | `campusparking.facade` |

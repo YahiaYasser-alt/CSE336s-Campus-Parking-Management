@@ -6,7 +6,10 @@ import campusparking.model.ParkingSpace;
 import campusparking.model.SpaceCategory;
 
 public class StudentPermitPolicy implements ParkingPolicyStrategy {
-    private static final double FLAT_SESSION_RATE = 2.00;
+    @Override
+    public String getPolicyName() {
+        return "StudentPermitPolicy";
+    }
 
     @Override
     public boolean isEligible(Driver driver, ParkingSpace space) {
@@ -16,9 +19,6 @@ public class StudentPermitPolicy implements ParkingPolicyStrategy {
 
     @Override
     public double calculateFee(Driver driver, ParkingSpace space, int durationHours) {
-        if (durationHours <= 0) {
-            throw new IllegalArgumentException("Duration must be positive.");
-        }
-        return FLAT_SESSION_RATE;
+        return 2.0;
     }
 }

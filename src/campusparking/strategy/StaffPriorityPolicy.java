@@ -6,7 +6,10 @@ import campusparking.model.ParkingSpace;
 import campusparking.model.SpaceCategory;
 
 public class StaffPriorityPolicy implements ParkingPolicyStrategy {
-    private static final double SUBSIDIZED_PERMIT_FEE = 0.00;
+    @Override
+    public String getPolicyName() {
+        return "StaffPriorityPolicy";
+    }
 
     @Override
     public boolean isEligible(Driver driver, ParkingSpace space) {
@@ -17,9 +20,6 @@ public class StaffPriorityPolicy implements ParkingPolicyStrategy {
 
     @Override
     public double calculateFee(Driver driver, ParkingSpace space, int durationHours) {
-        if (durationHours <= 0) {
-            throw new IllegalArgumentException("Duration must be positive.");
-        }
-        return SUBSIDIZED_PERMIT_FEE;
+        return 0.0;
     }
 }
