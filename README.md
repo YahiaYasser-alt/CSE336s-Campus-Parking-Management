@@ -2,7 +2,7 @@
 
 **Course:** CSE336s Software Design Patterns — Fall 2026  
 **Assigned Scenario:** Scenario C — Campus Parking Management  
-**Java Version:** Java 17+ (zero external libraries; Apache NetBeans project)
+**Java Version:** Java 17+ (zero external libraries; IntelliJ IDEA compatible)
 
 ## Team Members
 | # | Student Name | Student ID | Assigned Patterns & Modules |
@@ -17,11 +17,6 @@
 ## Project Structure
 ```text
 Project/
-├── build.xml
-├── manifest.mf
-├── nbproject/
-│   ├── project.xml
-│   └── project.properties
 ├── src/
 │   └── campusparking/
 │       ├── Main.java
@@ -75,9 +70,10 @@ javac -d out $(find src -name "*.java")
 java -cp out campusparking.Main
 ```
 
-### Option 2: Apache NetBeans
-1. Select **File -> Open Project...** and open the repository folder.
-2. Press **Clean and Build (Shift+F11)**, then **Run Project (F6)**.
+### Option 2: IntelliJ IDEA
+1. Select **File -> Open...** and open the repository folder.
+2. Right-click `src` -> **Mark Directory as -> Sources Root** (if not already marked).
+3. Open `src/campusparking/Main.java` and click **Run** (`Shift+F10`).
 
 ---
 

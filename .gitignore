@@ -7,9 +7,6 @@ dist/
 *.war
 *.ear
 
-# NetBeans private user settings
-nbproject/private/
-
 # OS & IDE files
 .DS_Store
 Thumbs.db
