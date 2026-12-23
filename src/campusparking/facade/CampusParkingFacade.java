@@ -95,9 +95,8 @@ public class CampusParkingFacade implements ParkingSubject {
 
         if (!policyStrategy.isEligible(driver, space)) {
             throw new IllegalStateException(
-                    "Policy violation [" + policyStrategy.getPolicyName() + "]: "
-                            + driver.getCategory() + " driver " + driver.getDriverId()
-                            + " cannot book " + space.getCategory() + " space " + space.getSpaceId());
+                    driver.getCategory() + " cannot book " + space.getCategory()
+                            + " space under " + policyStrategy.getPolicyName());
         }
 
         conflictValidator.validateNoOverlap(space.getSpaceId(), startHour, endHour, reservations);

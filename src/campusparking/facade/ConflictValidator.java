@@ -8,7 +8,7 @@ public class ConflictValidator {
     public void validateTimeWindow(int startHour, int endHour) {
         if (startHour < 0 || endHour > 24 || startHour >= endHour) {
             throw new IllegalArgumentException(
-                    "Invalid hours (" + startHour + ":00-" + endHour + ":00): start must be less than end within 0-24");
+                    "Invalid time slot: " + startHour + ":00-" + endHour + ":00");
         }
     }
 
@@ -22,9 +22,8 @@ public class ConflictValidator {
             }
             if (startHour < existing.getEndHour() && endHour > existing.getStartHour()) {
                 throw new IllegalStateException(
-                        "Time conflict on " + spaceId + ": " + startHour + ":00-" + endHour + ":00"
-                                + " overlaps " + existing.getReservationId()
-                                + " (" + existing.getStartHour() + ":00-" + existing.getEndHour() + ":00)");
+                        "Space " + spaceId + " is already booked from "
+                                + existing.getStartHour() + ":00 to " + existing.getEndHour() + ":00");
             }
         }
     }

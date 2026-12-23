@@ -8,9 +8,7 @@ import java.util.List;
 
 public class ParkingConsoleView {
     public void showBanner(String campusName) {
-        System.out.println("==================================================");
-        System.out.println("Campus Parking Management - " + campusName);
-        System.out.println("==================================================");
+        System.out.println("=== Campus Parking Management - " + campusName + " ===");
     }
 
     public void showSection(String title) {
@@ -22,21 +20,21 @@ public class ParkingConsoleView {
     }
 
     public void showPolicyChanged(String policyName) {
-        System.out.println("Active policy: " + policyName);
+        System.out.println("Switched policy to " + policyName);
     }
 
     public void showReservationSuccess(String action, Reservation reservation) {
-        System.out.println("[OK] " + action + ": " + reservation);
+        System.out.println(action + ": " + reservation);
     }
 
     public void showError(String errorMessage) {
-        System.out.println("[REJECTED] " + errorMessage);
+        System.out.println("Error: " + errorMessage);
     }
 
     public void showSpaces(String header, List<ParkingSpace> spaces) {
         System.out.println(header + " (" + spaces.size() + "):");
         if (spaces.isEmpty()) {
-            System.out.println("  (none)");
+            System.out.println("  none");
             return;
         }
         for (ParkingSpace space : spaces) {
@@ -45,7 +43,7 @@ public class ParkingConsoleView {
     }
 
     public void showDrivers(List<Driver> drivers) {
-        System.out.println("Registered Drivers (" + drivers.size() + "):");
+        System.out.println("Drivers (" + drivers.size() + "):");
         for (Driver driver : drivers) {
             System.out.println("  - " + driver);
         }
@@ -54,7 +52,7 @@ public class ParkingConsoleView {
     public void showReservations(List<Reservation> reservations) {
         System.out.println("Reservations (" + reservations.size() + "):");
         if (reservations.isEmpty()) {
-            System.out.println("  (none)");
+            System.out.println("  none");
             return;
         }
         for (Reservation reservation : reservations) {
@@ -63,9 +61,9 @@ public class ParkingConsoleView {
     }
 
     public void showAuditLog(List<String> entries) {
-        System.out.println("Occupancy Audit Log (" + entries.size() + "):");
+        System.out.println("Audit Log (" + entries.size() + "):");
         if (entries.isEmpty()) {
-            System.out.println("  (none)");
+            System.out.println("  none");
             return;
         }
         for (int i = 0; i < entries.size(); i++) {
@@ -76,7 +74,7 @@ public class ParkingConsoleView {
     public void showCommandHistory(List<String> history) {
         System.out.println("Command History (" + history.size() + "):");
         if (history.isEmpty()) {
-            System.out.println("  (none)");
+            System.out.println("  none");
             return;
         }
         for (int i = 0; i < history.size(); i++) {
@@ -85,8 +83,7 @@ public class ParkingConsoleView {
     }
 
     public void showMenu(String currentPolicyName) {
-        System.out.println("\n--------------------------------------------------");
-        System.out.println("Menu (Active Policy: " + currentPolicyName + ")");
+        System.out.println("\n--- Menu (" + currentPolicyName + ") ---");
         System.out.println("1. View Available Spaces");
         System.out.println("2. Reserve Space");
         System.out.println("3. Cancel Reservation");
@@ -94,7 +91,7 @@ public class ParkingConsoleView {
         System.out.println("5. View Audit Log");
         System.out.println("6. Undo Last Command");
         System.out.println("0. Exit");
-        System.out.print("Select option: ");
+        System.out.print("Choice: ");
     }
 
     public void showPolicyMenu() {
@@ -103,7 +100,7 @@ public class ParkingConsoleView {
         System.out.println("2. StaffPriorityPolicy (STANDARD/PRIORITY, $0.0)");
         System.out.println("3. VisitorHourlyPolicy (VISITOR/STANDARD, $4.5/hr)");
         System.out.println("4. AccessiblePermitPolicy (ACCESSIBLE/STANDARD, $0.0)");
-        System.out.print("Policy choice [0-4]: ");
+        System.out.print("Policy [0-4]: ");
     }
 
     public void showPrompt(String prompt) {
@@ -111,6 +108,6 @@ public class ParkingConsoleView {
     }
 
     public void showExit() {
-        System.out.println("Goodbye.");
+        System.out.println("Exiting...");
     }
 }

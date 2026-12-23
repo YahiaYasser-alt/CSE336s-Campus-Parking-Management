@@ -17,10 +17,10 @@ public class CommandInvoker {
         try {
             this.command.execute();
             lastCommand = this.command;
-            commandHistory.add("[SUCCESS] " + this.command.getDescription());
+            commandHistory.add("[OK] " + this.command.getDescription());
         } catch (RuntimeException ex) {
             lastCommand = new NoCommand();
-            commandHistory.add("[FAILED] " + this.command.getDescription() + " -> " + ex.getMessage());
+            commandHistory.add("[FAIL] " + this.command.getDescription() + " - " + ex.getMessage());
             throw ex;
         }
     }
@@ -32,7 +32,7 @@ public class CommandInvoker {
             target.undo();
             commandHistory.add("[UNDO] " + target.getDescription());
         } catch (RuntimeException ex) {
-            commandHistory.add("[UNDO FAILED] " + target.getDescription() + " -> " + ex.getMessage());
+            commandHistory.add("[UNDO FAIL] " + target.getDescription() + " - " + ex.getMessage());
             throw ex;
         }
     }

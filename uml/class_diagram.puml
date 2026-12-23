@@ -1,17 +1,16 @@
 @startuml
-title CSE336s Scenario C: Campus Parking Management — Architecture & Design Patterns
+title Campus Parking Management - Class Diagram
 
 skinparam packageStyle rectangle
 skinparam classAttributeIconSize 0
-skinparam linetype ortho
 
-package "campusparking (Entry Point)" {
+package "campusparking" {
     class Main {
         + {static} main(args : String[]) : void
     }
 }
 
-package "campusparking.view <<MVC View>>" {
+package "campusparking.view <<View>>" {
     class ParkingConsoleView {
         + showBanner(campusName : String) : void
         + showSection(title : String) : void
@@ -31,7 +30,7 @@ package "campusparking.view <<MVC View>>" {
     }
 }
 
-package "campusparking.controller <<MVC Controller>>" {
+package "campusparking.controller <<Controller>>" {
     class ParkingController {
         - facade : CampusParkingFacade
         - commandInvoker : CommandInvoker
@@ -51,7 +50,7 @@ package "campusparking.controller <<MVC Controller>>" {
     }
 }
 
-package "campusparking.command <<Command Pattern>>" {
+package "campusparking.command <<Command>>" {
     interface ParkingCommand <<interface>> {
         + execute() : void
         + undo() : void
@@ -108,7 +107,7 @@ package "campusparking.command <<Command Pattern>>" {
     }
 }
 
-package "campusparking.facade <<Facade & MVC Model Services>>" {
+package "campusparking.facade <<Facade>>" {
     class CampusParkingFacade {
         - driverRegistry : DriverRegistry
         - spaceInventory : SpaceInventory
@@ -152,7 +151,7 @@ package "campusparking.facade <<Facade & MVC Model Services>>" {
     }
 }
 
-package "campusparking.strategy <<Strategy Pattern>>" {
+package "campusparking.strategy <<Strategy>>" {
     interface ParkingPolicyStrategy <<interface>> {
         + isEligible(driver : Driver, space : ParkingSpace) : boolean
         + calculateFee(driver : Driver, space : ParkingSpace, durationHours : int) : double
@@ -184,7 +183,7 @@ package "campusparking.strategy <<Strategy Pattern>>" {
     }
 }
 
-package "campusparking.observer <<Observer Pattern>>" {
+package "campusparking.observer <<Observer>>" {
     interface ParkingSubject <<interface>> {
         + registerObserver(observer : ParkingObserver) : void
         + removeObserver(observer : ParkingObserver) : void
@@ -206,7 +205,7 @@ package "campusparking.observer <<Observer Pattern>>" {
     }
 }
 
-package "campusparking.state <<State Pattern>>" {
+package "campusparking.state <<State>>" {
     interface ReservationState <<interface>> {
         + complete() : void
         + cancel() : void
@@ -238,7 +237,7 @@ package "campusparking.state <<State Pattern>>" {
     }
 }
 
-package "campusparking.model <<MVC Model Entities>>" {
+package "campusparking.model <<Model>>" {
     enum SpaceCategory <<enumeration>> {
         STANDARD
         PRIORITY
@@ -293,7 +292,7 @@ package "campusparking.model <<MVC Model Entities>>" {
     }
 }
 
-package "campusparking.support <<Supporting Concepts>>" {
+package "campusparking.support <<Support>>" {
     class ParkingConfiguration <<Singleton>> {
         - {static} instance : ParkingConfiguration
         - campusName : String

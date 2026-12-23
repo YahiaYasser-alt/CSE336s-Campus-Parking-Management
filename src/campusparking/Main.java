@@ -23,7 +23,7 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) {
         ParkingConfiguration config = ParkingConfiguration.getInstance();
-        config.setCampusName("Engineering & Main Campus");
+        config.setCampusName("Main Campus");
         config.setVisitorParkingEnabled(true);
 
         CampusParkingFacade facade = new CampusParkingFacade(new StudentPermitPolicy());
@@ -36,7 +36,7 @@ public class Main {
 
         view.showBanner(config.getCampusName());
 
-        view.showSection("Step 1: Initialize Spaces & Drivers");
+        view.showSection("1. Setup Spaces and Drivers");
         controller.addParkingSpace(SpaceFactory.createSpace("SP-STD-1", "A", SpaceCategory.STANDARD));
         controller.addParkingSpace(SpaceFactory.createSpace("SP-STD-2", "A", SpaceCategory.STANDARD));
         controller.addParkingSpace(SpaceFactory.createSpace("SP-PRI-1", "B", SpaceCategory.PRIORITY));
@@ -55,34 +55,34 @@ public class Main {
         controller.showAllSpaces();
         controller.showDrivers();
 
-        view.showSection("Step 2: Register Observers");
+        view.showSection("2. Register Observers");
         facade.registerObserver(driverObserver);
         facade.registerObserver(auditObserver);
         view.showInfo("Registered DriverNotificationObserver and OccupancyAuditLogObserver.");
 
-        view.showSection("Step 3: StudentPermitPolicy (09:00-12:00)");
+        view.showSection("3. Student Reserve (09:00-12:00)");
         controller.switchPolicy(new StudentPermitPolicy());
         Reservation studentRes = controller.reserveSpace("DRV-STU-1", "SP-STD-1", 9, 12);
 
-        view.showSection("Step 4: Invalid Case - Overlapping Slot");
+        view.showSection("4. Overlap Conflict Test");
         controller.reserveSpace("DRV-STU-1", "SP-STD-1", 10, 13);
 
-        view.showSection("Step 5: Invalid Case - Category Violation");
+        view.showSection("5. Category Violation Test");
         controller.reserveSpace("DRV-STU-1", "SP-PRI-1", 13, 15);
 
-        view.showSection("Step 6: StaffPriorityPolicy (08:00-16:00)");
+        view.showSection("6. Staff Reserve (08:00-16:00)");
         controller.switchPolicy(new StaffPriorityPolicy());
         Reservation staffRes = controller.reserveSpace("DRV-STF-1", "SP-PRI-1", 8, 16);
 
-        view.showSection("Step 7: VisitorHourlyPolicy (11:00-14:00)");
+        view.showSection("7. Visitor Reserve (11:00-14:00)");
         controller.switchPolicy(new VisitorHourlyPolicy());
         controller.reserveSpace("DRV-VIS-1", "SP-VIS-1", 11, 14);
 
-        view.showSection("Bonus Check: AccessiblePermitPolicy (09:00-11:00)");
+        view.showSection("8. Accessible Reserve (09:00-11:00)");
         controller.switchPolicy(new AccessiblePermitPolicy());
         controller.reserveSpace("DRV-ACC-1", "SP-ACC-1", 9, 11);
 
-        view.showSection("Step 8: Cancel Student Reservation & Re-book");
+        view.showSection("9. Cancel Student Reservation and Re-book");
         if (studentRes != null) {
             controller.cancelReservation(studentRes.getReservationId());
         }
@@ -90,21 +90,23 @@ public class Main {
         controller.switchPolicy(new StudentPermitPolicy());
         controller.reserveSpace("DRV-STU-1", "SP-STD-1", 9, 12);
 
-        view.showSection("Step 9: Invalid Case - Complete Cancelled Reservation");
+        view.showSection("10. Complete Cancelled Reservation Test");
         if (studentRes != null) {
             controller.completeReservation(studentRes.getReservationId());
         }
 
-        view.showSection("Step 10: Complete Staff Reservation & Summaries");
+        view.showSection("11. Complete Staff Reservation");
         if (staffRes != null) {
             controller.completeReservation(staffRes.getReservationId());
         }
 
-        view.showSection("Bonus Check: Undo Last Command & NoCommand");
+        view.showSection("12. Undo Command Test");
         controller.switchPolicy(new StudentPermitPolicy());
         controller.reserveSpace("DRV-STU-1", "SP-STD-2", 14, 16);
         controller.undoLastCommand();
         controller.undoLastCommand();
+
+        view.showSection("Summary");
 
         controller.showReservations();
         controller.showAuditLog();
