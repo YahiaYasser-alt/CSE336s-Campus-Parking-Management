@@ -1,0 +1,358 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 810" width="100%" font-family="Calibri, Segoe UI, Arial, sans-serif">
+<defs>
+  <marker id="openArr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+    <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#111111" stroke-width="1.3"/>
+  </marker>
+  <marker id="triHollow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="8" markerHeight="8" orient="auto">
+    <path d="M 1 1 L 11 6 L 1 11 z" fill="#FFFFFF" stroke="#111111" stroke-width="1.3"/>
+  </marker>
+  <marker id="diaHollow" viewBox="0 0 14 10" refX="1" refY="5" markerWidth="9" markerHeight="7" orient="auto">
+    <path d="M 1 5 L 7 1 L 13 5 L 7 9 z" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+  </marker>
+  <marker id="diaFilled" viewBox="0 0 14 10" refX="1" refY="5" markerWidth="9" markerHeight="7" orient="auto">
+    <path d="M 1 5 L 7 1 L 13 5 L 7 9 z" fill="#111111" stroke="#111111" stroke-width="1.2"/>
+  </marker>
+</defs>
+<rect x="0" y="0" width="1280" height="810" fill="#FFFFFF"/>
+<rect x="12" y="22" width="126" height="222" fill="#FAFAFA" stroke="#777777" stroke-width="1" stroke-dasharray="4,2"/>
+<text x="19" y="35" font-size="9" font-weight="bold" fill="#222222">campusparking</text>
+<rect x="22" y="56" width="106" height="34.6" fill="#FFFFFF" stroke="#111111" stroke-width="1.15"/>
+<rect x="22" y="56" width="106" height="18" fill="#F0F0F0" stroke="#111111" stroke-width="1.15"/>
+<text x="75.0" y="68.8" text-anchor="middle" font-size="9.1" font-weight="bold" fill="#000000">Main</text>
+<text x="27" y="83.8" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+main(String[]): void</text>
+<rect x="152" y="22" width="184" height="222" fill="#FAFAFA" stroke="#777777" stroke-width="1" stroke-dasharray="4,2"/>
+<text x="159" y="35" font-size="9" font-weight="bold" fill="#222222">campusparking.view  &lt;&lt;MVC View&gt;&gt;</text>
+<rect x="162" y="48" width="164" height="151.2" fill="#FFFFFF" stroke="#111111" stroke-width="1.15"/>
+<rect x="162" y="48" width="164" height="18" fill="#F0F0F0" stroke="#111111" stroke-width="1.15"/>
+<text x="244.0" y="60.8" text-anchor="middle" font-size="9.1" font-weight="bold" fill="#000000">ParkingConsoleView</text>
+<text x="167" y="75.8" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+showBanner(String)</text>
+<text x="167" y="86.39999999999999" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+showSection(String)</text>
+<text x="167" y="97.0" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+showInfo(String)</text>
+<text x="167" y="107.6" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+showPolicyChanged(String)</text>
+<text x="167" y="118.19999999999999" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+showReservationSuccess(...)</text>
+<text x="167" y="128.8" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+showError(String)</text>
+<text x="167" y="139.39999999999998" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+showSpaces(...), showDrivers(...)</text>
+<text x="167" y="150.0" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+showReservations(...)</text>
+<text x="167" y="160.6" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+showAuditLog(...)</text>
+<text x="167" y="171.2" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+showCommandHistory(...)</text>
+<text x="167" y="181.8" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+showMenu(String)</text>
+<text x="167" y="192.39999999999998" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+showPolicyMenu(), showExit()</text>
+<rect x="350" y="22" width="224" height="222" fill="#FAFAFA" stroke="#777777" stroke-width="1" stroke-dasharray="4,2"/>
+<text x="357" y="35" font-size="9" font-weight="bold" fill="#222222">campusparking.controller  &lt;&lt;MVC Controller&gt;&gt;</text>
+<rect x="360" y="48" width="204" height="157.2" fill="#FFFFFF" stroke="#111111" stroke-width="1.15"/>
+<rect x="360" y="48" width="204" height="18" fill="#F0F0F0" stroke="#111111" stroke-width="1.15"/>
+<text x="462.0" y="60.8" text-anchor="middle" font-size="9.1" font-weight="bold" fill="#000000">ParkingController</text>
+<text x="365" y="75.8" font-family="Consolas, monospace" font-size="7.3" fill="#111111">-facade: CampusParkingFacade</text>
+<text x="365" y="86.39999999999999" font-family="Consolas, monospace" font-size="7.3" fill="#111111">-commandInvoker: CommandInvoker</text>
+<text x="365" y="97.0" font-family="Consolas, monospace" font-size="7.3" fill="#111111">-view: ParkingConsoleView</text>
+<text x="365" y="107.6" font-family="Consolas, monospace" font-size="7.3" fill="#111111">-auditObserver: OccupancyAuditLogObserver</text>
+<line x1="360" y1="114.4" x2="564" y2="114.4" stroke="#111111" stroke-width="0.9"/>
+<text x="365" y="124.2" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+registerDriver(Driver)</text>
+<text x="365" y="134.8" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+addParkingSpace(ParkingSpace)</text>
+<text x="365" y="145.4" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+switchPolicy(ParkingPolicyStrategy)</text>
+<text x="365" y="156.0" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+reserveSpace(...): Reservation</text>
+<text x="365" y="166.6" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+cancelReservation(String): Reservation</text>
+<text x="365" y="177.2" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+completeReservation(String): Reservation</text>
+<text x="365" y="187.8" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+undoLastCommand(): void</text>
+<text x="365" y="198.4" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+runInteractiveMenu(Scanner): void</text>
+<rect x="590" y="22" width="678" height="222" fill="#FAFAFA" stroke="#777777" stroke-width="1" stroke-dasharray="4,2"/>
+<text x="597" y="35" font-size="9" font-weight="bold" fill="#222222">campusparking.command  &lt;&lt;Command Pattern&gt;&gt;</text>
+<rect x="602" y="44" width="152" height="62.8" fill="#FFFFFF" stroke="#111111" stroke-width="1.15"/>
+<rect x="602" y="44" width="152" height="25" fill="#F0F0F0" stroke="#111111" stroke-width="1.15"/>
+<text x="678.0" y="53.5" text-anchor="middle" font-size="7.2" fill="#333333">&lt;&lt;interface&gt;&gt;</text>
+<text x="678.0" y="64.5" text-anchor="middle" font-size="9.1" font-weight="bold" fill="#000000">ParkingCommand</text>
+<text x="607" y="78.8" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+execute(): void</text>
+<text x="607" y="89.39999999999999" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+undo(): void</text>
+<text x="607" y="100.0" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+getDescription(): String</text>
+<rect x="790" y="44" width="182" height="104.19999999999999" fill="#FFFFFF" stroke="#111111" stroke-width="1.15"/>
+<line x1="790" y1="62" x2="972" y2="62" stroke="#111111" stroke-width="1"/>
+<text x="881.0" y="56.8" text-anchor="middle" font-size="9.1" font-weight="bold" fill="#000000">CommandInvoker</text>
+<text x="795" y="71.8" font-family="Consolas, monospace" font-size="7.3" fill="#111111">-command: ParkingCommand</text>
+<text x="795" y="82.39999999999999" font-family="Consolas, monospace" font-size="7.3" fill="#111111">-lastCommand: ParkingCommand</text>
+<text x="795" y="93.0" font-family="Consolas, monospace" font-size="7.3" fill="#111111">-commandHistory: List&lt;String&gt;</text>
+<line x1="790" y1="99.8" x2="972" y2="99.8" stroke="#111111" stroke-width="0.9"/>
+<text x="795" y="109.6" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+setCommand(ParkingCommand)</text>
+<text x="795" y="120.19999999999999" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+executeCommand(ParkingCommand)</text>
+<text x="795" y="130.79999999999998" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+undoLastCommand(): void</text>
+<text x="795" y="141.39999999999998" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+getCommandHistory(): List&lt;String&gt;</text>
+<rect x="602" y="166" width="128" height="55.8" fill="#FFFFFF" stroke="#111111" stroke-width="1.15"/>
+<line x1="602" y1="184" x2="730" y2="184" stroke="#111111" stroke-width="1"/>
+<text x="666.0" y="178.8" text-anchor="middle" font-size="9.1" font-weight="bold" fill="#000000">NoCommand</text>
+<text x="607" y="193.8" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+execute(): void</text>
+<text x="607" y="204.4" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+undo(): void</text>
+<text x="607" y="215.0" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+getDescription()</text>
+<rect x="740" y="166" width="160" height="72.4" fill="#FFFFFF" stroke="#111111" stroke-width="1.15"/>
+<line x1="740" y1="184" x2="900" y2="184" stroke="#111111" stroke-width="1"/>
+<text x="820.0" y="178.8" text-anchor="middle" font-size="9.1" font-weight="bold" fill="#000000">ReserveSpaceCommand</text>
+<text x="745" y="193.8" font-family="Consolas, monospace" font-size="7.3" fill="#111111">-facade, -driverId, -spaceId</text>
+<text x="745" y="204.4" font-family="Consolas, monospace" font-size="7.3" fill="#111111">-startHour, -endHour</text>
+<text x="745" y="215.0" font-family="Consolas, monospace" font-size="7.3" fill="#111111">-createdReservation</text>
+<line x1="740" y1="221.8" x2="900" y2="221.8" stroke="#111111" stroke-width="0.9"/>
+<text x="745" y="231.60000000000002" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+execute(), +undo()</text>
+<rect x="910" y="166" width="168" height="61.800000000000004" fill="#FFFFFF" stroke="#111111" stroke-width="1.15"/>
+<line x1="910" y1="184" x2="1078" y2="184" stroke="#111111" stroke-width="1"/>
+<text x="994.0" y="178.8" text-anchor="middle" font-size="9.1" font-weight="bold" fill="#000000">CancelReservationCommand</text>
+<text x="915" y="193.8" font-family="Consolas, monospace" font-size="7.3" fill="#111111">-facade, -reservationId</text>
+<text x="915" y="204.4" font-family="Consolas, monospace" font-size="7.3" fill="#111111">-updatedReservation</text>
+<line x1="910" y1="211.2" x2="1078" y2="211.2" stroke="#111111" stroke-width="0.9"/>
+<text x="915" y="221.0" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+execute(), +undo()</text>
+<rect x="1088" y="166" width="170" height="61.800000000000004" fill="#FFFFFF" stroke="#111111" stroke-width="1.15"/>
+<line x1="1088" y1="184" x2="1258" y2="184" stroke="#111111" stroke-width="1"/>
+<text x="1173.0" y="178.8" text-anchor="middle" font-size="9.1" font-weight="bold" fill="#000000">CompleteReservationCommand</text>
+<text x="1093" y="193.8" font-family="Consolas, monospace" font-size="7.3" fill="#111111">-facade, -reservationId</text>
+<text x="1093" y="204.4" font-family="Consolas, monospace" font-size="7.3" fill="#111111">-updatedReservation</text>
+<line x1="1088" y1="211.2" x2="1258" y2="211.2" stroke="#111111" stroke-width="0.9"/>
+<text x="1093" y="221.0" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+execute(), +undo()</text>
+<rect x="12" y="268" width="344" height="228" fill="#FAFAFA" stroke="#777777" stroke-width="1" stroke-dasharray="4,2"/>
+<text x="19" y="281" font-size="9" font-weight="bold" fill="#222222">campusparking.strategy  &lt;&lt;Strategy Pattern&gt;&gt;</text>
+<rect x="76" y="290" width="216" height="62.8" fill="#FFFFFF" stroke="#111111" stroke-width="1.15"/>
+<rect x="76" y="290" width="216" height="25" fill="#F0F0F0" stroke="#111111" stroke-width="1.15"/>
+<text x="184.0" y="299.5" text-anchor="middle" font-size="7.2" fill="#333333">&lt;&lt;interface&gt;&gt;</text>
+<text x="184.0" y="310.5" text-anchor="middle" font-size="9.1" font-weight="bold" fill="#000000">ParkingPolicyStrategy</text>
+<text x="81" y="324.8" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+getPolicyName(): String</text>
+<text x="81" y="335.40000000000003" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+isEligible(Driver, ParkingSpace): boolean</text>
+<text x="81" y="346.0" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+calculateFee(Driver, ParkingSpace, int): double</text>
+<rect x="24" y="376" width="154" height="55.8" fill="#FFFFFF" stroke="#111111" stroke-width="1.15"/>
+<line x1="24" y1="394" x2="178" y2="394" stroke="#111111" stroke-width="1"/>
+<text x="101.0" y="388.8" text-anchor="middle" font-size="9.1" font-weight="bold" fill="#000000">StudentPermitPolicy</text>
+<text x="29" y="403.8" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+getPolicyName(): String</text>
+<text x="29" y="414.40000000000003" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+isEligible(...): boolean</text>
+<text x="29" y="425.0" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+calculateFee(...): $2.0</text>
+<rect x="188" y="376" width="156" height="55.8" fill="#FFFFFF" stroke="#111111" stroke-width="1.15"/>
+<line x1="188" y1="394" x2="344" y2="394" stroke="#111111" stroke-width="1"/>
+<text x="266.0" y="388.8" text-anchor="middle" font-size="9.1" font-weight="bold" fill="#000000">StaffPriorityPolicy</text>
+<text x="193" y="403.8" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+getPolicyName(): String</text>
+<text x="193" y="414.40000000000003" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+isEligible(...): boolean</text>
+<text x="193" y="425.0" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+calculateFee(...): $0.0</text>
+<rect x="24" y="434" width="154" height="55.8" fill="#FFFFFF" stroke="#111111" stroke-width="1.15"/>
+<line x1="24" y1="452" x2="178" y2="452" stroke="#111111" stroke-width="1"/>
+<text x="101.0" y="446.8" text-anchor="middle" font-size="9.1" font-weight="bold" fill="#000000">VisitorHourlyPolicy</text>
+<text x="29" y="461.8" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+getPolicyName(): String</text>
+<text x="29" y="472.40000000000003" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+isEligible(...): boolean</text>
+<text x="29" y="483.0" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+calculateFee(...): $4.5/h</text>
+<rect x="188" y="434" width="156" height="55.8" fill="#FFFFFF" stroke="#111111" stroke-width="1.15"/>
+<line x1="188" y1="452" x2="344" y2="452" stroke="#111111" stroke-width="1"/>
+<text x="266.0" y="446.8" text-anchor="middle" font-size="9.1" font-weight="bold" fill="#000000">AccessiblePermitPolicy</text>
+<text x="193" y="461.8" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+getPolicyName(): String</text>
+<text x="193" y="472.40000000000003" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+isEligible(...): boolean</text>
+<text x="193" y="483.0" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+calculateFee(...): $0.0</text>
+<rect x="372" y="268" width="520" height="228" fill="#FAFAFA" stroke="#777777" stroke-width="1" stroke-dasharray="4,2"/>
+<text x="379" y="281" font-size="9" font-weight="bold" fill="#222222">campusparking.facade  &lt;&lt;Facade &amp; Model Services&gt;&gt;</text>
+<rect x="386" y="292" width="266" height="178.4" fill="#FFFFFF" stroke="#111111" stroke-width="1.15"/>
+<rect x="386" y="292" width="266" height="18" fill="#F0F0F0" stroke="#111111" stroke-width="1.15"/>
+<text x="519.0" y="304.8" text-anchor="middle" font-size="9.1" font-weight="bold" fill="#000000">CampusParkingFacade</text>
+<text x="391" y="319.8" font-family="Consolas, monospace" font-size="7.3" fill="#111111">-driverRegistry: DriverRegistry</text>
+<text x="391" y="330.40000000000003" font-family="Consolas, monospace" font-size="7.3" fill="#111111">-spaceInventory: SpaceInventory</text>
+<text x="391" y="341.0" font-family="Consolas, monospace" font-size="7.3" fill="#111111">-conflictValidator: ConflictValidator</text>
+<text x="391" y="351.6" font-family="Consolas, monospace" font-size="7.3" fill="#111111">-reservations: List&lt;Reservation&gt;</text>
+<text x="391" y="362.2" font-family="Consolas, monospace" font-size="7.3" fill="#111111">-observers: List&lt;ParkingObserver&gt;</text>
+<text x="391" y="372.8" font-family="Consolas, monospace" font-size="7.3" fill="#111111">-policyStrategy: ParkingPolicyStrategy</text>
+<text x="391" y="383.4" font-family="Consolas, monospace" font-size="7.3" fill="#111111">-reservationCounter: int</text>
+<line x1="386" y1="390.2" x2="652" y2="390.2" stroke="#111111" stroke-width="0.9"/>
+<text x="391" y="400.0" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+registerDriver(Driver), +addParkingSpace(Space)</text>
+<text x="391" y="410.6" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+setPolicyStrategy(ParkingPolicyStrategy)</text>
+<text x="391" y="421.2" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+getAvailableSpaces(): List&lt;ParkingSpace&gt;</text>
+<text x="391" y="431.8" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+reserveSpace(drv, sp, start, end): Reservation</text>
+<text x="391" y="442.4" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+cancelReservation(id): Reservation</text>
+<text x="391" y="453.0" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+completeReservation(id): Reservation</text>
+<text x="391" y="463.6" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+registerObserver / removeObserver / notifyObservers</text>
+<rect x="676" y="292" width="202" height="72.4" fill="#FFFFFF" stroke="#111111" stroke-width="1.15"/>
+<line x1="676" y1="310" x2="878" y2="310" stroke="#111111" stroke-width="1"/>
+<text x="777.0" y="304.8" text-anchor="middle" font-size="9.1" font-weight="bold" fill="#000000">DriverRegistry</text>
+<text x="681" y="319.8" font-family="Consolas, monospace" font-size="7.3" fill="#111111">-drivers: List&lt;Driver&gt;</text>
+<line x1="676" y1="326.6" x2="878" y2="326.6" stroke="#111111" stroke-width="0.9"/>
+<text x="681" y="336.40000000000003" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+register(Driver): void</text>
+<text x="681" y="347.00000000000006" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+findById(String): Driver</text>
+<text x="681" y="357.6" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+getAllDrivers(): List&lt;Driver&gt;</text>
+<rect x="676" y="360" width="202" height="83.0" fill="#FFFFFF" stroke="#111111" stroke-width="1.15"/>
+<line x1="676" y1="378" x2="878" y2="378" stroke="#111111" stroke-width="1"/>
+<text x="777.0" y="372.8" text-anchor="middle" font-size="9.1" font-weight="bold" fill="#000000">SpaceInventory</text>
+<text x="681" y="387.8" font-family="Consolas, monospace" font-size="7.3" fill="#111111">-spaces: List&lt;ParkingSpace&gt;</text>
+<line x1="676" y1="394.6" x2="878" y2="394.6" stroke="#111111" stroke-width="0.9"/>
+<text x="681" y="404.40000000000003" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+addSpace(ParkingSpace): void</text>
+<text x="681" y="415.00000000000006" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+findById(String): ParkingSpace</text>
+<text x="681" y="425.6" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+getAvailableSpaces(): List&lt;ParkingSpace&gt;</text>
+<text x="681" y="436.20000000000005" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+countAvailable / countTotal(): int</text>
+<rect x="676" y="438" width="202" height="45.2" fill="#FFFFFF" stroke="#111111" stroke-width="1.15"/>
+<line x1="676" y1="456" x2="878" y2="456" stroke="#111111" stroke-width="1"/>
+<text x="777.0" y="450.8" text-anchor="middle" font-size="9.1" font-weight="bold" fill="#000000">ConflictValidator</text>
+<text x="681" y="465.8" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+validateTimeWindow(int, int): void</text>
+<text x="681" y="476.40000000000003" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+validateNoOverlap(id, s, e, List): void</text>
+<rect x="910" y="268" width="358" height="228" fill="#FAFAFA" stroke="#777777" stroke-width="1" stroke-dasharray="4,2"/>
+<text x="917" y="281" font-size="9" font-weight="bold" fill="#222222">campusparking.observer  &lt;&lt;Observer Pattern&gt;&gt;</text>
+<rect x="924" y="290" width="152" height="62.8" fill="#FFFFFF" stroke="#111111" stroke-width="1.15"/>
+<rect x="924" y="290" width="152" height="25" fill="#F0F0F0" stroke="#111111" stroke-width="1.15"/>
+<text x="1000.0" y="299.5" text-anchor="middle" font-size="7.2" fill="#333333">&lt;&lt;interface&gt;&gt;</text>
+<text x="1000.0" y="310.5" text-anchor="middle" font-size="9.1" font-weight="bold" fill="#000000">ParkingSubject</text>
+<text x="929" y="324.8" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+registerObserver(o)</text>
+<text x="929" y="335.40000000000003" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+removeObserver(o)</text>
+<text x="929" y="346.0" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+notifyObservers(...)</text>
+<rect x="1090" y="290" width="154" height="52.2" fill="#FFFFFF" stroke="#111111" stroke-width="1.15"/>
+<rect x="1090" y="290" width="154" height="25" fill="#F0F0F0" stroke="#111111" stroke-width="1.15"/>
+<text x="1167.0" y="299.5" text-anchor="middle" font-size="7.2" fill="#333333">&lt;&lt;interface&gt;&gt;</text>
+<text x="1167.0" y="310.5" text-anchor="middle" font-size="9.1" font-weight="bold" fill="#000000">ParkingObserver</text>
+<text x="1095" y="324.8" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+onReservationEvent(</text>
+<text x="1095" y="335.40000000000003" font-family="Consolas, monospace" font-size="7.3" fill="#111111">   type, res, avail, total)</text>
+<rect x="924" y="392" width="152" height="34.6" fill="#FFFFFF" stroke="#111111" stroke-width="1.15"/>
+<line x1="924" y1="410" x2="1076" y2="410" stroke="#111111" stroke-width="1"/>
+<text x="1000.0" y="404.8" text-anchor="middle" font-size="9.1" font-weight="bold" fill="#000000">DriverNotificationObserver</text>
+<text x="929" y="419.8" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+onReservationEvent(...)</text>
+<rect x="1090" y="392" width="154" height="61.8" fill="#FFFFFF" stroke="#111111" stroke-width="1.15"/>
+<line x1="1090" y1="410" x2="1244" y2="410" stroke="#111111" stroke-width="1"/>
+<text x="1167.0" y="404.8" text-anchor="middle" font-size="9.1" font-weight="bold" fill="#000000">OccupancyAuditLogObserver</text>
+<text x="1095" y="419.8" font-family="Consolas, monospace" font-size="7.3" fill="#111111">-auditLog: List&lt;String&gt;</text>
+<line x1="1090" y1="426.6" x2="1244" y2="426.6" stroke="#111111" stroke-width="0.9"/>
+<text x="1095" y="436.40000000000003" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+onReservationEvent(...)</text>
+<text x="1095" y="447.00000000000006" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+getAuditLog(): List&lt;String&gt;</text>
+<rect x="12" y="520" width="240" height="246" fill="#FAFAFA" stroke="#777777" stroke-width="1" stroke-dasharray="4,2"/>
+<text x="19" y="533" font-size="9" font-weight="bold" fill="#222222">campusparking.support  &lt;&lt;Supporting&gt;&gt;</text>
+<rect x="24" y="548" width="216" height="111.19999999999999" fill="#FFFFFF" stroke="#111111" stroke-width="1.15"/>
+<rect x="24" y="548" width="216" height="25" fill="#F0F0F0" stroke="#111111" stroke-width="1.15"/>
+<text x="132.0" y="557.5" text-anchor="middle" font-size="7.2" fill="#333333">&lt;&lt;Singleton&gt;&gt;</text>
+<text x="132.0" y="568.5" text-anchor="middle" font-size="9.1" font-weight="bold" fill="#000000">ParkingConfiguration</text>
+<text x="29" y="582.8" font-family="Consolas, monospace" font-size="7.3" fill="#111111">-{static} instance: ParkingConfiguration</text>
+<text x="29" y="593.4" font-family="Consolas, monospace" font-size="7.3" fill="#111111">-campusName: String</text>
+<text x="29" y="604.0" font-family="Consolas, monospace" font-size="7.3" fill="#111111">-visitorParkingEnabled: boolean</text>
+<line x1="24" y1="610.8" x2="240" y2="610.8" stroke="#111111" stroke-width="0.9"/>
+<text x="29" y="620.5999999999999" font-family="Consolas, monospace" font-size="7.3" fill="#111111">-ParkingConfiguration()</text>
+<text x="29" y="631.1999999999999" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+{static} getInstance(): ParkingConfiguration</text>
+<text x="29" y="641.8" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+get/setCampusName(String)</text>
+<text x="29" y="652.3999999999999" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+is/setVisitorParkingEnabled(boolean)</text>
+<rect x="24" y="676" width="216" height="52.2" fill="#FFFFFF" stroke="#111111" stroke-width="1.15"/>
+<rect x="24" y="676" width="216" height="25" fill="#F0F0F0" stroke="#111111" stroke-width="1.15"/>
+<text x="132.0" y="685.5" text-anchor="middle" font-size="7.2" fill="#333333">&lt;&lt;Simple Factory&gt;&gt;</text>
+<text x="132.0" y="696.5" text-anchor="middle" font-size="9.1" font-weight="bold" fill="#000000">SpaceFactory</text>
+<text x="29" y="710.8" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+{static} createSpace(id, zone, cat):</text>
+<text x="29" y="721.4" font-family="Consolas, monospace" font-size="7.3" fill="#111111">    ParkingSpace  [default A/B/C/A]</text>
+<rect x="270" y="520" width="562" height="246" fill="#FAFAFA" stroke="#777777" stroke-width="1" stroke-dasharray="4,2"/>
+<text x="277" y="533" font-size="9" font-weight="bold" fill="#222222">campusparking.model  &lt;&lt;MVC Model Entities&gt;&gt;</text>
+<rect x="284" y="548" width="128" height="52.2" fill="#FFFFFF" stroke="#111111" stroke-width="1.15"/>
+<line x1="284" y1="573" x2="412" y2="573" stroke="#111111" stroke-width="1"/>
+<text x="348.0" y="557.5" text-anchor="middle" font-size="7.2" fill="#333333">&lt;&lt;enum&gt;&gt;</text>
+<text x="348.0" y="568.5" text-anchor="middle" font-size="9.1" font-weight="bold" fill="#000000">SpaceCategory</text>
+<text x="289" y="582.8" font-family="Consolas, monospace" font-size="7.3" fill="#111111">STANDARD, PRIORITY</text>
+<text x="289" y="593.4" font-family="Consolas, monospace" font-size="7.3" fill="#111111">VISITOR, ACCESSIBLE</text>
+<rect x="424" y="548" width="128" height="52.2" fill="#FFFFFF" stroke="#111111" stroke-width="1.15"/>
+<line x1="424" y1="573" x2="552" y2="573" stroke="#111111" stroke-width="1"/>
+<text x="488.0" y="557.5" text-anchor="middle" font-size="7.2" fill="#333333">&lt;&lt;enum&gt;&gt;</text>
+<text x="488.0" y="568.5" text-anchor="middle" font-size="9.1" font-weight="bold" fill="#000000">DriverCategory</text>
+<text x="429" y="582.8" font-family="Consolas, monospace" font-size="7.3" fill="#111111">STUDENT, STAFF</text>
+<text x="429" y="593.4" font-family="Consolas, monospace" font-size="7.3" fill="#111111">VISITOR, ACCESSIBLE</text>
+<rect x="564" y="548" width="120" height="61.800000000000004" fill="#FFFFFF" stroke="#111111" stroke-width="1.15"/>
+<line x1="564" y1="566" x2="684" y2="566" stroke="#111111" stroke-width="1"/>
+<text x="624.0" y="560.8" text-anchor="middle" font-size="9.1" font-weight="bold" fill="#000000">Vehicle</text>
+<text x="569" y="575.8" font-family="Consolas, monospace" font-size="7.3" fill="#111111">-plateNumber: String</text>
+<text x="569" y="586.4" font-family="Consolas, monospace" font-size="7.3" fill="#111111">-vehicleType: String</text>
+<line x1="564" y1="593.2" x2="684" y2="593.2" stroke="#111111" stroke-width="0.9"/>
+<text x="569" y="603.0" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+getters()</text>
+<rect x="284" y="622" width="128" height="83.0" fill="#FFFFFF" stroke="#111111" stroke-width="1.15"/>
+<line x1="284" y1="640" x2="412" y2="640" stroke="#111111" stroke-width="1"/>
+<text x="348.0" y="634.8" text-anchor="middle" font-size="9.1" font-weight="bold" fill="#000000">ParkingSpace</text>
+<text x="289" y="649.8" font-family="Consolas, monospace" font-size="7.3" fill="#111111">-spaceId, -zone: String</text>
+<text x="289" y="660.4" font-family="Consolas, monospace" font-size="7.3" fill="#111111">-category: SpaceCategory</text>
+<text x="289" y="671.0" font-family="Consolas, monospace" font-size="7.3" fill="#111111">-available: boolean</text>
+<line x1="284" y1="677.8" x2="412" y2="677.8" stroke="#111111" stroke-width="0.9"/>
+<text x="289" y="687.5999999999999" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+markOccupied(): void</text>
+<text x="289" y="698.1999999999999" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+markAvailable(): void</text>
+<rect x="424" y="622" width="128" height="72.4" fill="#FFFFFF" stroke="#111111" stroke-width="1.15"/>
+<line x1="424" y1="640" x2="552" y2="640" stroke="#111111" stroke-width="1"/>
+<text x="488.0" y="634.8" text-anchor="middle" font-size="9.1" font-weight="bold" fill="#000000">Driver</text>
+<text x="429" y="649.8" font-family="Consolas, monospace" font-size="7.3" fill="#111111">-driverId, -name: String</text>
+<text x="429" y="660.4" font-family="Consolas, monospace" font-size="7.3" fill="#111111">-category: DriverCategory</text>
+<text x="429" y="671.0" font-family="Consolas, monospace" font-size="7.3" fill="#111111">-vehicle: Vehicle</text>
+<line x1="424" y1="677.8" x2="552" y2="677.8" stroke="#111111" stroke-width="0.9"/>
+<text x="429" y="687.5999999999999" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+getters(), +toString()</text>
+<rect x="564" y="622" width="254" height="114.8" fill="#FFFFFF" stroke="#111111" stroke-width="1.15"/>
+<rect x="564" y="622" width="254" height="18" fill="#F0F0F0" stroke="#111111" stroke-width="1.15"/>
+<text x="691.0" y="634.8" text-anchor="middle" font-size="9.1" font-weight="bold" fill="#000000">Reservation</text>
+<text x="569" y="649.8" font-family="Consolas, monospace" font-size="7.3" fill="#111111">-reservationId, -policyName: String</text>
+<text x="569" y="660.4" font-family="Consolas, monospace" font-size="7.3" fill="#111111">-driver: Driver</text>
+<text x="569" y="671.0" font-family="Consolas, monospace" font-size="7.3" fill="#111111">-space: ParkingSpace</text>
+<text x="569" y="681.5999999999999" font-family="Consolas, monospace" font-size="7.3" fill="#111111">-startHour, -endHour: int</text>
+<text x="569" y="692.1999999999999" font-family="Consolas, monospace" font-size="7.3" fill="#111111">-fee: double</text>
+<text x="569" y="702.8" font-family="Consolas, monospace" font-size="7.3" fill="#111111">-state: ReservationState</text>
+<line x1="564" y1="709.6" x2="818" y2="709.6" stroke="#111111" stroke-width="0.9"/>
+<text x="569" y="719.4" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+complete(), +cancel(), +setState(s)</text>
+<text x="569" y="730.0" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+getStatusName(), +isActive()</text>
+<rect x="850" y="520" width="418" height="246" fill="#FAFAFA" stroke="#777777" stroke-width="1" stroke-dasharray="4,2"/>
+<text x="857" y="533" font-size="9" font-weight="bold" fill="#222222">campusparking.state  &lt;&lt;State Pattern&gt;&gt;</text>
+<rect x="980" y="546" width="158" height="62.8" fill="#FFFFFF" stroke="#111111" stroke-width="1.15"/>
+<rect x="980" y="546" width="158" height="25" fill="#F0F0F0" stroke="#111111" stroke-width="1.15"/>
+<text x="1059.0" y="555.5" text-anchor="middle" font-size="7.2" fill="#333333">&lt;&lt;interface&gt;&gt;</text>
+<text x="1059.0" y="566.5" text-anchor="middle" font-size="9.1" font-weight="bold" fill="#000000">ReservationState</text>
+<text x="985" y="580.8" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+complete(): void</text>
+<text x="985" y="591.4" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+cancel(): void</text>
+<text x="985" y="602.0" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+getStatusName(): String</text>
+<rect x="864" y="650" width="122" height="72.4" fill="#FFFFFF" stroke="#111111" stroke-width="1.15"/>
+<line x1="864" y1="668" x2="986" y2="668" stroke="#111111" stroke-width="1"/>
+<text x="925.0" y="662.8" text-anchor="middle" font-size="9.1" font-weight="bold" fill="#000000">ActiveState</text>
+<text x="869" y="677.8" font-family="Consolas, monospace" font-size="7.3" fill="#111111">-reservation</text>
+<line x1="864" y1="684.6" x2="986" y2="684.6" stroke="#111111" stroke-width="0.9"/>
+<text x="869" y="694.4" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+complete(): void</text>
+<text x="869" y="705.0" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+cancel(): void</text>
+<text x="869" y="715.6" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+getStatusName()</text>
+<rect x="998" y="650" width="122" height="72.4" fill="#FFFFFF" stroke="#111111" stroke-width="1.15"/>
+<line x1="998" y1="668" x2="1120" y2="668" stroke="#111111" stroke-width="1"/>
+<text x="1059.0" y="662.8" text-anchor="middle" font-size="9.1" font-weight="bold" fill="#000000">CompletedState</text>
+<text x="1003" y="677.8" font-family="Consolas, monospace" font-size="7.3" fill="#111111">-reservation</text>
+<line x1="998" y1="684.6" x2="1120" y2="684.6" stroke="#111111" stroke-width="0.9"/>
+<text x="1003" y="694.4" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+complete(): void</text>
+<text x="1003" y="705.0" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+cancel(): void</text>
+<text x="1003" y="715.6" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+getStatusName()</text>
+<rect x="1132" y="650" width="122" height="72.4" fill="#FFFFFF" stroke="#111111" stroke-width="1.15"/>
+<line x1="1132" y1="668" x2="1254" y2="668" stroke="#111111" stroke-width="1"/>
+<text x="1193.0" y="662.8" text-anchor="middle" font-size="9.1" font-weight="bold" fill="#000000">CancelledState</text>
+<text x="1137" y="677.8" font-family="Consolas, monospace" font-size="7.3" fill="#111111">-reservation</text>
+<line x1="1132" y1="684.6" x2="1254" y2="684.6" stroke="#111111" stroke-width="0.9"/>
+<text x="1137" y="694.4" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+complete(): void</text>
+<text x="1137" y="705.0" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+cancel(): void</text>
+<text x="1137" y="715.6" font-family="Consolas, monospace" font-size="7.3" fill="#111111">+getStatusName()</text>
+<polyline points="75.0,56 75.0,10 462,10 462,48" fill="none" stroke="#111111" stroke-width="1.05" stroke-dasharray="4,2" marker-end="url(#openArr)"/>
+<polyline points="128,73.3 162,73.3" fill="none" stroke="#111111" stroke-width="1.05" stroke-dasharray="4,2" marker-end="url(#openArr)"/>
+<polyline points="360,112 326,112" fill="none" stroke="#111111" stroke-width="1.05" marker-end="url(#openArr)"/>
+<polyline points="482.0,48 482.0,12 881.0,12 881.0,44" fill="none" stroke="#111111" stroke-width="1.05" marker-end="url(#openArr)"/>
+<polyline points="470,205.2 470,292" fill="none" stroke="#111111" stroke-width="1.05" marker-end="url(#openArr)"/>
+<polyline points="790,72 754,72" fill="none" stroke="#111111" stroke-width="1.05" marker-start="url(#diaHollow)" marker-end="url(#openArr)"/>
+<polyline points="666.0,166 666.0,152 678.0,152 678.0,106.8" fill="none" stroke="#111111" stroke-width="1.05" stroke-dasharray="4,2" marker-end="url(#triHollow)"/>
+<polyline points="820.0,166 820.0,152 678.0,152 678.0,106.8" fill="none" stroke="#111111" stroke-width="1.05" stroke-dasharray="4,2" marker-end="url(#triHollow)"/>
+<polyline points="994.0,166 994.0,152 678.0,152 678.0,106.8" fill="none" stroke="#111111" stroke-width="1.05" stroke-dasharray="4,2" marker-end="url(#triHollow)"/>
+<polyline points="1173.0,166 1173.0,152 678.0,152 678.0,106.8" fill="none" stroke="#111111" stroke-width="1.05" stroke-dasharray="4,2" marker-end="url(#triHollow)"/>
+<polyline points="820.0,238.4 820.0,254 540,254 540,292" fill="none" stroke="#111111" stroke-width="1.05" marker-end="url(#openArr)"/>
+<polyline points="101.0,376 101.0,364 184.0,364 184.0,352.8" fill="none" stroke="#111111" stroke-width="1.05" stroke-dasharray="4,2" marker-end="url(#triHollow)"/>
+<polyline points="266.0,376 266.0,364 184.0,364 184.0,352.8" fill="none" stroke="#111111" stroke-width="1.05" stroke-dasharray="4,2" marker-end="url(#triHollow)"/>
+<polyline points="24,461.9 17,461.9 17,364 101.0,364" fill="none" stroke="#111111" stroke-width="1.05" stroke-dasharray="4,2"/>
+<polyline points="344,461.9 351,461.9 351,364 266.0,364" fill="none" stroke="#111111" stroke-width="1.05" stroke-dasharray="4,2"/>
+<polyline points="386,316 292,316" fill="none" stroke="#111111" stroke-width="1.05" marker-end="url(#openArr)"/>
+<polyline points="100,489.8 100,548" fill="none" stroke="#111111" stroke-width="1.05" stroke-dasharray="4,2" marker-end="url(#openArr)"/>
+<polyline points="652,318 676,318" fill="none" stroke="#111111" stroke-width="1.05" marker-start="url(#diaFilled)" marker-end="url(#openArr)"/>
+<polyline points="652,392 676,392" fill="none" stroke="#111111" stroke-width="1.05" marker-start="url(#diaFilled)" marker-end="url(#openArr)"/>
+<polyline points="652,456 676,456" fill="none" stroke="#111111" stroke-width="1.05" marker-start="url(#diaFilled)" marker-end="url(#openArr)"/>
+<polyline points="622,292 622,260 1000.0,260 1000.0,290" fill="none" stroke="#111111" stroke-width="1.05" stroke-dasharray="4,2" marker-end="url(#triHollow)"/>
+<polyline points="622,470.4 622,507 1258,507 1258,314 1244,314" fill="none" stroke="#111111" stroke-width="1.05" marker-start="url(#diaHollow)" marker-end="url(#openArr)"/>
+<polyline points="1000.0,392 1000.0,372 1167.0,372 1167.0,342.2" fill="none" stroke="#111111" stroke-width="1.05" stroke-dasharray="4,2" marker-end="url(#triHollow)"/>
+<polyline points="1167.0,392 1167.0,342.2" fill="none" stroke="#111111" stroke-width="1.05" stroke-dasharray="4,2" marker-end="url(#triHollow)"/>
+<polyline points="519,470.4 519,513 691,513 691,622" fill="none" stroke="#111111" stroke-width="1.05" marker-start="url(#diaHollow)" marker-end="url(#openArr)"/>
+<polyline points="410,470.4 410,510 195,510 195,548" fill="none" stroke="#111111" stroke-width="1.05" stroke-dasharray="4,2" marker-end="url(#openArr)"/>
+<polyline points="240,700 284,700" fill="none" stroke="#111111" stroke-width="1.05" stroke-dasharray="4,2" marker-end="url(#openArr)"/>
+<polyline points="348.0,622 348.0,600.2" fill="none" stroke="#111111" stroke-width="1.05" marker-end="url(#openArr)"/>
+<polyline points="488.0,622 488.0,600.2" fill="none" stroke="#111111" stroke-width="1.05" marker-end="url(#openArr)"/>
+<polyline points="552,636 558,636 558,574 564,574" fill="none" stroke="#111111" stroke-width="1.05" marker-end="url(#openArr)"/>
+<polyline points="564,666 552,666" fill="none" stroke="#111111" stroke-width="1.05" marker-end="url(#openArr)"/>
+<polyline points="691.0,736.8 691.0,754 348.0,754 348.0,705.0" fill="none" stroke="#111111" stroke-width="1.05" marker-end="url(#openArr)"/>
+<polyline points="818,656 842,656 842,574 980,574" fill="none" stroke="#111111" stroke-width="1.05" marker-start="url(#diaHollow)" marker-end="url(#openArr)"/>
+<polyline points="925.0,650 925.0,632 1059.0,632 1059.0,608.8" fill="none" stroke="#111111" stroke-width="1.05" stroke-dasharray="4,2" marker-end="url(#triHollow)"/>
+<polyline points="1059.0,650 1059.0,632 1059.0,632 1059.0,608.8" fill="none" stroke="#111111" stroke-width="1.05" stroke-dasharray="4,2" marker-end="url(#triHollow)"/>
+<polyline points="1193.0,650 1193.0,632 1059.0,632 1059.0,608.8" fill="none" stroke="#111111" stroke-width="1.05" stroke-dasharray="4,2" marker-end="url(#triHollow)"/>
+<line x1="12" y1="778" x2="1268" y2="778" stroke="#CCCCCC" stroke-width="0.9"/>
+<polyline points="24,794 70,794" fill="none" stroke="#111111" stroke-width="1.1" stroke-dasharray="4,2" marker-end="url(#triHollow)"/>
+<text x="78" y="797.5" font-size="8.8" fill="#222222">Realization (implements)</text>
+<polyline points="234,794 280,794" fill="none" stroke="#111111" stroke-width="1.1" marker-end="url(#openArr)"/>
+<text x="288" y="797.5" font-size="8.8" fill="#222222">Association (has / uses)</text>
+<polyline points="444,794 490,794" fill="none" stroke="#111111" stroke-width="1.1" marker-start="url(#diaHollow)" marker-end="url(#openArr)"/>
+<text x="498" y="797.5" font-size="8.8" fill="#222222">Aggregation (holds ref)</text>
+<polyline points="654,794 700,794" fill="none" stroke="#111111" stroke-width="1.1" marker-start="url(#diaFilled)" marker-end="url(#openArr)"/>
+<text x="708" y="797.5" font-size="8.8" fill="#222222">Composition (owns)</text>
+<polyline points="864,794 910,794" fill="none" stroke="#111111" stroke-width="1.1" stroke-dasharray="4,2" marker-end="url(#openArr)"/>
+<text x="918" y="797.5" font-size="8.8" fill="#222222">Dependency (calls / creates)</text>
+<text x="1264" y="797.5" text-anchor="end" font-size="8.4" fill="#444444">All 34 Java files (commit 84ee489)</text>
+</svg>
